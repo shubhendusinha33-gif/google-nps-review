@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google NPS Review</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--blue:#1565C0;--blue-d:#0D47A1;--blue-l:#EAF3FC;--pink:#E91E8C;--pink-l:#FDE8F3;--ink:#1A2130;--mut:#5A6472;--line:#E2E6EC;--bg:#F3F6FA;--card:#fff;
+--ok:#1E8E3E;--ok-l:#E9F5EC;--red:#C0392B;--red-l:#FDEDEC;--amb:#B26A00;--amb-l:#FFF4E0;--navy:#0B1E3F;--th:#EAF0F8;--pur:#6A3FA0;--pur-l:#F1EAFA;
+--font:'Roboto',system-ui,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+.top{display:flex;align-items:center;gap:16px;padding:14px 28px;background:linear-gradient(110deg,#0B1E3F,#173B70 55%,#1565C0);color:#fff}
+.logo{background:#fff;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;letter-spacing:.02em;color:var(--blue-d);line-height:1}
+.logo b{color:var(--pink)}
+.top h1{font-size:19px;font-weight:700;letter-spacing:.01em}
+.top .s{font-size:12.5px;color:#B5C8E6;margin-top:1px}
+.sp{flex:1}
+.chip{padding:6px 13px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:12.5px;font-weight:500;white-space:nowrap}
+.chip b{font-weight:700}
+.user{display:flex;align-items:center;gap:9px;font-size:13px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-weight:700}
+.tabs{display:flex;gap:3px;background:var(--navy);padding:0 28px}
+.tabs div{color:#A9C2E2;padding:12px 18px;font-size:14px;font-weight:500;border-radius:10px 10px 0 0;display:flex;gap:7px;align-items:center}
+.tabs div.on{background:var(--bg);color:#0F2547;font-weight:700}
+.tabs .c{background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:0 7px;line-height:18px}
+.tabs .on .c{background:var(--red)}
+.wrap{padding:18px 28px 30px}
+.fbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.sel{background:#fff;border:1px solid #CFD6E0;border-radius:8px;padding:8px 12px;font-size:13.5px;min-width:150px;display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
+.sel:after{content:"▾";color:var(--mut)}
+.sel i{font-style:normal;color:var(--mut);font-size:12px;margin-right:4px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pl{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;color:var(--mut);font-weight:500}
+.pl b{color:var(--ink);margin-left:4px}
+.pl.on{background:var(--pink-l);border-color:var(--pink);color:var(--pink);font-weight:700}.pl.on b{color:var(--pink)}
+.btn{border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px;white-space:nowrap}
+.btn.pk{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.sm{padding:4px 10px;font-size:12px;border-radius:8px;display:inline-block}
+td .btn.sm+.btn.sm{margin-left:4px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #E6EDF6;border-radius:12px;padding:14px 16px 13px;position:relative;overflow:hidden}
+.kpi:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--k,linear-gradient(90deg,#173B70,#58A6E7))}
+.kpi .l{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:28px;font-weight:800;color:var(--blue-d);margin:4px 0 2px;letter-spacing:-.01em}
+.kpi .v small{font-size:15px;color:var(--mut);font-weight:500}
+.kpi .d{font-size:12.5px;color:var(--mut)}
+.card{background:#fff;border:1px solid #E6EDF6;border-radius:12px;margin-bottom:16px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.ch h2{font-size:15.5px;font-weight:700;color:var(--blue-d)}
+.ch .m{font-size:12.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--th);color:var(--blue-d);font-size:12px;font-weight:700;padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th.g{text-align:center;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;border-left:2px solid #fff;background:#DCE6F4}
+th.r,td.r{text-align:right}th.c,td.c{text-align:center}
+td{padding:9px 10px;border-bottom:1px solid #EEF1F5;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.bl,th.bl{border-left:2px solid #F0F3F8}
+tr.tot td{background:#F6F9FD;font-weight:700;border-top:2px solid var(--line)}
+td .sm{display:block;font-size:11.5px;color:var(--mut)}
+td b{font-weight:700}
+.tg{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.ok{background:var(--ok-l);color:var(--ok)}.rd{background:var(--red-l);color:var(--red)}.am{background:var(--amb-l);color:var(--amb)}.in{background:var(--blue-l);color:var(--blue-d)}.gy{background:#EEF1F5;color:var(--mut)}.pu{background:var(--pur-l);color:var(--pur)}
+.t-ok{color:var(--ok);font-weight:700}.t-rd{color:var(--red);font-weight:700}.t-am{color:var(--amb);font-weight:700}.t-mu{color:#A6AEBA}
+.g2{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.rank{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#EEF1F5;font-weight:700;font-size:12px;color:var(--mut)}
+.prof{display:grid;grid-template-columns:2.2fr repeat(7,1fr);background:#fff;border:1px solid #E6EDF6;border-radius:12px;margin-bottom:16px;overflow:hidden}
+.prof>div{padding:13px 16px;border-right:1px solid var(--line)}
+.prof>div:last-child{border:0}
+.prof .l{font-size:11.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.prof .v{font-size:21px;font-weight:800;color:var(--blue-d);margin-top:2px}
+.prof .nm{font-size:18px;font-weight:800;color:var(--ink)}
+.st{font-weight:700;font-size:12.5px;padding:3px 9px;border-radius:6px;display:inline-block}
+.code{font-weight:700;color:var(--blue-d)}
+.note{background:var(--blue-l);color:var(--blue-d);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+.sec{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:4px 0 10px}
+.cb{width:16px;height:16px;border:1.5px solid #9AA6B8;border-radius:4px;display:inline-block;vertical-align:middle}
+.cb.on{background:var(--pink);border-color:var(--pink);position:relative}.cb.on:after{content:"✓";color:#fff;font-size:11px;position:absolute;left:2px;top:-2px;font-weight:800}
+.fsel{border:1px solid #CFD6E0;border-radius:7px;padding:6px 9px;font-size:13px;background:#fff;display:flex;justify-content:space-between;min-width:0}
+.fsel:after{content:"▾";color:var(--mut);margin-left:8px}
+.fsel.dis{background:#F1F3F6;color:#A6AEBA}
+.foot{text-align:center;font-size:11px;color:#98A1AE;padding:8px 0 0}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);padding:10px 16px;border-top:1px solid var(--line);background:#FAFBFD}
+
+
+.pt{border-collapse:separate;border-spacing:0}
+.pt th,.pt td{padding:6px 6px;font-size:12.5px}
+.pt th.dh{text-align:center;padding:5px 0;width:31px;min-width:31px;line-height:1.1}
+.pt th.dh b{display:block;font-size:12.5px;color:var(--blue-d)}.pt th.dh span{font-size:10px;color:var(--mut);font-weight:500}
+.pt th.dh.sun b,.pt th.dh.sun span{color:var(--red)}
+.pt th.g3{background:#DCE6F4;text-align:center;font-size:11px;text-transform:uppercase}
+.pt .v3{background:#FAFBFD;width:34px}
+.pt td.sn,.pt th.sn{min-width:250px;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:2}
+.pt th.sn{background:var(--th)}
+.pt td.lv{font-size:12px;color:var(--mut);border-right:2px solid var(--line)}
+.pt td.dc{padding:3px 2px;text-align:center;border-bottom:1px solid #EEF1F5}
+.pt td.dc.off{background:repeating-linear-gradient(-45deg,#F3F5F8 0 4px,#E9EDF2 4px 8px)}
+.pt .em{display:inline-block;width:24px;height:24px;border:1.5px solid #D5DCE6;border-radius:6px;background:#fff}
+.pt .pk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--pink);color:#fff;font-weight:800;font-size:12px}
+.pk{display:inline-grid;place-items:center;border-radius:5px;background:var(--pink);color:#fff;font-weight:800;font-size:11px}
+.pk.b{background:var(--amb)}.pk.n{background:var(--blue)}
+.dt{display:inline-block;font-size:10px;font-weight:800;color:#B6BFCC;min-width:24px}
+.dt.w{background:#E3E8EF;color:var(--mut);border-radius:5px;padding:4px 2px}.dt.l{background:var(--blue-l);color:var(--blue-d);border-radius:5px;padding:4px 2px}
+.pt td.pl{border-left:2px solid var(--line);white-space:nowrap}
+.pt tr.miss td.sn{box-shadow:inset 3px 0 0 var(--red)}
+.pt tr.dtype td{background:#F6F9FD}.pt tr.dtype td.sn{background:#F6F9FD}
+.pt tr.sec td{background:#EEF3FA;color:var(--blue-d);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding:8px 10px}
+.pt tr.nso td.sn{background:#FBFDFF}
+.pt tr.subt td{background:#F6F9FD;border-top:2px solid var(--line);font-weight:700}
+.pt tr.subt td.sn{background:#F6F9FD}
+.pt td.tot{font-size:13px;color:var(--ink)}.pt td.tot.zero{background:var(--red-l);color:var(--red)}.pt td.tot.hi{background:var(--amb-l);color:var(--amb)}
+.psum{display:grid;grid-template-columns:repeat(7,1fr);background:#fff;border:1px solid #E6EDF6;border-radius:12px;margin-bottom:14px;overflow:hidden}
+.psum>div{padding:12px 16px;border-right:1px solid var(--line)}.psum>div:last-child{border:0}
+.psum .l{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.psum .v{font-size:24px;font-weight:800;color:var(--blue-d);margin-top:2px}.psum .v small{font-size:14px;color:var(--mut);font-weight:500}
+.psum .s{font-size:12px;color:var(--mut)}
+.tabs div{cursor:pointer}.tabs div:hover:not(.on){color:#fff;background:rgba(255,255,255,.06)}
+.pl{cursor:pointer}.btn{cursor:pointer}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#F7FAFE}
+.sel2{background:#fff;border:1px solid #CFD6E0;border-radius:8px;padding:8px 10px;font:inherit;font-size:13.5px;min-width:160px;color:var(--ink)}
+.inp{width:100%;border:1px solid #CFD6E0;border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;margin:6px 0 10px;background:#fff}
+.inp:focus,.sel2:focus{outline:2px solid var(--blue);outline-offset:0}
+.login{min-height:100vh;background:linear-gradient(110deg,#0B1E3F,#173B70 55%,#1565C0);display:grid;place-items:center;padding:20px}
+.lcard{background:#fff;border-radius:16px;padding:28px 26px;width:100%;max-width:420px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.lbl2{font-size:13px;font-weight:700;margin-top:6px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.roles button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 4px;font:inherit;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+.roles button.on{border-color:var(--pink);background:var(--pink-l);color:var(--pink)}
+.bigbtn{width:100%;border:0;border-radius:10px;padding:13px;background:var(--pink);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:6px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;z-index:99;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.drop{border:2px dashed #BFD0E6;border-radius:12px;padding:22px;text-align:center;background:#F8FBFF;cursor:pointer;line-height:1.6}
+.drop:hover{border-color:var(--blue)}
+.pt td.dc[data-act]:hover .em{border-color:var(--pink)}
+button.chip{font:inherit;font-size:12.5px}
+.rad{display:inline-flex;align-items:center;background:#fff;border:1px solid #CFD6E0;border-radius:8px;padding:3px;gap:2px}
+.rad span{font-size:12px;color:var(--mut);font-weight:700;padding:0 8px}
+.rad label{padding:5px 12px;border-radius:6px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+.rad label.on{background:var(--pink);color:#fff}
+tr.zh td{background:#0F2547;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.3px;padding:7px 10px}
+tr.zh td span{font-weight:400;color:#A9C2E2;margin-left:8px;font-size:12px}
+tr.zt td{background:#EEF3FA;font-weight:700;color:var(--blue-d);border-bottom:2px solid #DCE6F4}
+.ch{position:relative}
+.cam{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--mut);border-radius:8px;width:32px;height:30px;display:grid;place-items:center;cursor:pointer;flex:none}
+.ch .sp+.cam,.ch .btn+.cam{margin-left:6px}
+.cam svg{width:16px;height:16px}.cam:hover{color:var(--pink);border-color:var(--pink)}
+.mdl2{position:fixed;inset:0;background:rgba(15,22,35,.55);z-index:85;display:grid;place-items:center;padding:16px}
+.mdl2 .box{background:#fff;border-radius:14px;max-height:92vh;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.mdl2 .mh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mdl2 .mh b{font-size:14px;color:var(--blue-d)}
+/* ===== v4 overrides ===== */
+body{font-size:14px}
+td{font-size:13.5px;padding:8px 10px}
+th{font-size:12.5px;position:sticky;top:0;z-index:4}
+th.g{z-index:4}
+.card{overflow:clip}
+.tabs{position:sticky;top:0;z-index:30}
+.z{color:#6B7280}
+.mu{color:#5A6472}
+.t-bl{color:var(--blue-d);font-weight:700}
+.sm2{font-size:12px;color:#5A6472;font-weight:400;margin-left:4px}
+td .sm{font-size:12px}
+th .q{font-style:normal;font-size:10px;color:#7A8AA3;font-weight:400}
+th.sk{cursor:pointer;user-select:none}th.sk:hover{background:#DDE8F6}
+th.sa:after{content:" ▲";font-size:10px}th.sd:after{content:" ▼";font-size:10px}
+.lnk{font-size:12px;color:var(--pink);font-weight:700;margin-left:6px}
+.empty{color:#5A6472;padding:22px!important;font-size:14px}
+.kpi .l{font-size:12px}.kpi .d{font-size:12.5px}
+.kpi.clk{cursor:pointer;transition:.15s}.kpi.clk:hover{box-shadow:0 6px 18px -8px rgba(13,71,161,.45);transform:translateY(-1px)}
+.kpi.act{outline:2px solid var(--pink);outline-offset:-2px;background:var(--pink-l)}
+.kpi .kf{position:absolute;right:12px;top:12px;font-size:11px;font-weight:700;color:var(--pink)}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.fchip{display:flex;align-items:center;gap:10px;background:var(--pink-l);border:1px solid #F7B7D7;color:#8A1250;border-radius:10px;padding:8px 12px;margin-bottom:14px;font-size:13.5px}
+.prof.tiles{grid-template-columns:1.5fr repeat(8,1fr)}
+.prof .clk{cursor:pointer}.prof .clk:hover{background:#F6F9FD}.prof .clk.act{background:var(--pink-l);box-shadow:inset 0 -3px 0 var(--pink)}
+.prof .pm{color:#5A6472;font-size:12.5px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.mini>div{padding:10px 14px;border-right:1px solid var(--line)}.mini .l{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase}.mini .v{font-size:22px;font-weight:800;color:var(--blue-d)}
+tr.sel td{background:var(--pink-l)!important}tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--pink)}
+tr.band td{background:#F6F9FD;font-weight:600}
+tr.band.need td{background:var(--red-l);color:var(--red);font-weight:700}
+tr.xr td{background:#FCFDFF;font-size:13px}
+tr.fut td{background:#FAFBFC;color:#7A8494}
+tr.tdy td{background:#F2F8FF;box-shadow:inset 0 2px 0 var(--blue),inset 0 -2px 0 var(--blue)}
+tr.flash td{animation:fl 2.4s ease}
+@keyframes fl{0%,40%{background:#FFF3B0}100%{}}
+.rank{min-width:24px}
+.grd{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;font-weight:800;font-size:13px}
+.gA{background:var(--ok-l);color:var(--ok)}.gB{background:#E8F2FC;color:var(--blue-d)}.gC{background:var(--amb-l);color:var(--amb)}.gD{background:var(--red-l);color:var(--red)}
+.chk{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);cursor:pointer}
+.note.bad{background:var(--red-l);color:var(--red)}
+.btnrow{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.dg{background:var(--red);border-color:var(--red);color:#fff}
+.tg.big{font-size:12.5px;padding:6px 10px}
+.w340{width:340px;max-width:100%;margin:0}
+table.form td{border-bottom:1px solid #EEF1F5}
+.inp.err,textarea.err,select.err{border-color:var(--red);background:#FFF7F6;outline:none}
+.ferr{color:var(--red);font-size:12.5px;margin:-6px 0 8px;font-weight:600}
+.fl{display:block;font-size:13px;font-weight:700;margin-top:4px}
+.inp.ro{background:#F6F8FB;color:var(--ink);min-height:40px}
+textarea.inp{resize:vertical;font:inherit}
+.mb2{padding:16px 18px;max-height:72vh;overflow:auto}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:#FAFBFD}
+.mhdr{border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13.5px;line-height:1.8;background:#FAFBFD;margin-bottom:12px}
+.mhdr b{display:inline-block;width:74px}
+.mailbody{border:1px solid var(--line);border-radius:8px;padding:16px}
+.gl td{white-space:normal;vertical-align:top;font-size:13.5px}
+.gl td:first-child{width:190px}
+.dec{padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.dec textarea{margin:0}
+.decb{display:flex;flex-direction:column;gap:8px}
+.ra{margin-top:6px;display:flex;gap:6px}
+.toast{pointer-events:auto}
+.toast .ub{margin-left:10px;background:#fff;color:var(--ink);border:0;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer}
+.busy{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:20px;z-index:99;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.snapfoot{font-size:12px;color:#5A6472;text-align:right;padding:8px 4px 0}
+.sso{background:var(--blue-l);color:var(--blue-d);border-radius:8px;padding:9px 12px;font-size:12.5px;margin:10px 0 4px}
+.roles svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.us{font-size:11.5px;color:#B5C8E6}
+.chipl{display:inline-block;background:var(--red-l);color:var(--red);font-weight:700;border-radius:5px;padding:0 6px;text-decoration:none;font-size:12px;margin:2px 2px 0 0}
+.chipl:hover{background:var(--red);color:#fff}
+a{color:var(--blue)}
+/* planner */
+.pscroll{max-height:calc(100vh - 170px);overflow:auto}
+.pt th{z-index:5}
+.pt th.sn{z-index:7;left:0}
+.pt th.unp b,.pt th.unp span{color:#fff}.pt th.unp{background:var(--red)}
+.pt td.sn{min-width:232px;max-width:250px;white-space:normal}
+.pt th.dh{width:28px;min-width:28px}
+.pt td.dc{padding:3px 1px}
+.pt .em,.pt .pk{width:22px!important;height:22px!important}
+.pt td.lv{font-size:12px;white-space:nowrap}
+.pt .fr1{position:sticky;right:0;background:#fff;z-index:3;min-width:118px;box-shadow:-2px 0 0 var(--line)}
+.pt .fr2{position:sticky;right:118px;background:#fff;z-index:3;min-width:66px}
+.pt th.fr1,.pt th.fr2{z-index:7;background:var(--th)}
+.pt tr.dtype td.fr1,.pt tr.dtype td.fr2,.pt tr.subt td.fr1,.pt tr.subt td.fr2{background:#F6F9FD}
+.pt tr.sec td.fr1,.pt tr.sec td.fr2{background:#EEF3FA}
+.pt tr.band td.fr1,.pt tr.band td.fr2{background:inherit}
+.pt tr.band.need td{background:var(--red-l)}
+.pt tr.band td.sn{background:inherit}
+.pt td.v3{width:62px;font-size:12.5px;white-space:nowrap}
+.lg .pk{width:18px;height:18px;display:inline-grid;place-items:center;border-radius:5px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;margin-right:4px}
+.lg .pk.b{background:var(--amb)}.lg .pk.n{background:var(--blue)}
+.mob,.mobonly{display:none}
+@media(max-width:1300px){.prof.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+ .top{flex-wrap:wrap;padding:10px 12px;gap:8px}.top .ttl .s,.top .chip:not([data-act=logout]){display:none}.top h1{font-size:15px}
+ .tabs{overflow-x:auto;padding:0 6px}.tabs div{padding:10px 12px;white-space:nowrap}
+ .wrap{padding:12px}.kpis,.kpis.k4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr!important}
+ .prof,.prof.tiles{grid-template-columns:1fr 1fr!important}.prof>div{border-bottom:1px solid var(--line)}
+ .psum{grid-template-columns:1fr 1fr}.fbar .sp{display:none}.fbar .sel2{min-width:0!important;flex:1 1 100%}
+ .card{overflow-x:auto}.dsk{display:none}.mob{display:block}.mobonly{display:block}
+ .dcard{border-bottom:1px solid var(--line);padding:12px 14px}.dh2{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+ .dl{display:grid;grid-template-columns:52px 1fr;gap:6px;font-size:13.5px;margin:4px 0}.dl span{color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase}
+}
+
+#tbox{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:120}
+#tbox .toast{position:static;transform:none}
+/* ===== v5 fixes ===== */
+td.nm,th.nm{white-space:normal;min-width:150px;max-width:230px}
+.sm3{display:block;font-size:12px;color:#5A6472;font-weight:400;margin-top:1px}
+tr.rsel td{background:var(--pink-l)!important}tr.rsel td:first-child{box-shadow:inset 3px 0 0 var(--pink)}
+.balg{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}
+.balg table td{white-space:normal}
+@media(max-width:1500px){.balg{grid-template-columns:minmax(0,1fr)!important}}
+.sarr{font-size:10px;color:var(--pink)}
+th.sa:after,th.sd:after{content:none}
+.cmt{white-space:pre-line;background:#F6F8FB;border-radius:8px;padding:10px 12px;margin-top:6px;line-height:1.6}
+.kpi .kf{position:static;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--pink)}
+.kpi .l{padding-right:0}
+[role=button]:focus-visible,.btn:focus-visible,a:focus-visible,.pl:focus-visible{outline:3px solid var(--pink);outline-offset:1px;border-radius:6px}
+td[role=button]:focus-visible .em{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+tr[role=button]:focus-visible td{background:#FFF8FC}
+.gl tr.hl td{background:#FFF3B0}
+.fbar{row-gap:8px}
+.fbar .btn{padding:7px 12px}
+.sel2{min-width:140px}
+@media(max-width:1440px){.fbar .sel2[data-chg=per]{min-width:170px}.rad span{display:none}.pills .pl{padding:5px 10px;font-size:12.5px}}
+@media(max-width:1440px){td,th{padding:7px 7px}td.nm,th.nm{min-width:130px;max-width:190px}.wrap{padding:16px 18px 30px}}
+@media(max-width:1440px){.h1440{display:none!important}}
+/* ===== v6 ===== */
+label.drop{display:block}
+.fbar .lab{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #DDE3EA;border-radius:8px;background:#F6F8FB;font-weight:600;font-size:13.5px;color:#1A2130;white-space:nowrap;cursor:default}
+.fbar .lab i{font-style:normal;font-size:11px;font-weight:700;color:#5A6472;text-transform:uppercase;letter-spacing:.3px}
+.card table td.stk,.card table th.stk{position:sticky;left:0;background:#fff;z-index:2}
+.card table th.stk{background:var(--th);z-index:4}
+.dgo{border:1px solid #E8A23A!important;color:#B26A00!important;background:#FFF8EC!important}
+.dgo:hover{background:#FFEFD5!important}
+.rhint{font-size:12px;color:#5A6472;margin-top:3px;line-height:1.35}
+#balDet{scroll-margin-top:60px}
+.upl{display:inline-block;margin-left:10px;font-size:12.5px;font-weight:700;color:var(--blue);cursor:pointer;text-decoration:none}
+.upl:hover{text-decoration:underline}
+tr.xhide{display:none}
+tr.flash td{background:#FFF6DB}
+.hilg{background:#FFF6DB;border:1px solid #F1D48A;border-radius:4px;padding:0 5px;font-weight:700;color:#7A5A00}
+.note.actn{cursor:pointer;background:#FFF8EC;border:1px solid #F1D48A;color:#7A5A00;font-size:14px;padding:10px 14px;border-radius:8px;margin-bottom:12px}
+.note.actn:hover{background:#FFEFD5}
+.srtlbl{font-size:12px;color:#5A6472;margin-left:8px}
+th[aria-sort]{color:var(--blue)}
+@media(max-width:1640px){.pt th.dc,.pt td.dc{min-width:28px;width:28px;padding-left:0;padding-right:0}.pt .fr1{min-width:106px}.pt .fr2{right:106px;min-width:60px}}
+@media(max-width:700px){.dsk2{display:none}}
+/* ===== v7 ===== */
+.btn.pk{font-size:13px;font-weight:700;border-radius:10px;display:inline-block;place-items:initial}
+.btn,.btn.pk{min-height:34px;line-height:1.2}
+.btn.sm,.btn.sm.pk{min-height:0;font-size:12px;border-radius:8px}
+.pills.prow{margin:-4px 0 14px}
+.prof.p9{grid-template-columns:2fr repeat(8,minmax(0,1fr))}
+.prof .sm3{font-size:11.5px;margin-top:2px}
+.psub{font-size:12.5px;color:#5A6472;margin:-8px 0 14px 2px}
+.kpi{display:flex;flex-direction:column}.kpi .kf{margin-top:auto;padding-top:6px}
+.rhint{margin-top:8px}
+@keyframes colfl{0%,60%{background:#FFE08A}100%{background:inherit}}
+.pt th.colfl{animation:colfl 2.2s ease}
+#tbox{left:auto;right:20px;transform:none;align-items:flex-end;max-width:360px}
+.ch .chk{font-size:12.5px;font-weight:600;color:#3A4252;display:flex;align-items:center;gap:6px;white-space:nowrap}
+@media(max-width:1440px){.prof.p9{grid-template-columns:1.6fr repeat(8,minmax(0,1fr))}.prof.p9 .l{font-size:10.5px}}
+@media(max-width:1300px){.prof.p9{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+ .ch{flex-wrap:wrap;align-items:flex-start}.ch h2{flex:1 1 100%}.ch .m{flex:1 1 100%;order:3}
+ .ch .sp{display:none}.ch .btn,.ch .chk{order:4}.ch .btn.pk,.ch [data-act=bulk],.ch [data-act=bulkok]{flex:1 1 100%;text-align:center}
+ .ch .cam{position:absolute;right:10px;top:10px}.ch h2{padding-right:34px}
+ .pt .fr1,.pt .fr2{position:static!important;box-shadow:none}
+ .pt td.sn,.pt th.sn{min-width:120px!important;max-width:120px!important;width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important}
+ .pt td.sn[colspan]{white-space:normal!important;font-size:12px}
+ #tbox{right:10px;left:10px;max-width:none;align-items:stretch}
+ .prof.p9{grid-template-columns:1fr 1fr!important}
+ .pills.prow{flex-wrap:nowrap;overflow-x:auto}
+}
+/* ===== v8 ===== */
+.balg{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important}
+#balList td.nm{white-space:nowrap!important;min-width:0}#balList td.bl:last-child{white-space:nowrap}
+#balList th,#balList td{padding-left:8px;padding-right:8px}
+@media(max-width:1800px){.balg{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:700px){.card table td.act,.card table th.act{position:sticky;right:0;background:#fff;box-shadow:-2px 0 0 var(--line);z-index:3}.card table th.act{background:var(--th)}}
+#tbox{top:128px;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;align-items:center!important;max-width:520px}
+@media(max-width:1440px){.rad span{display:inline!important}.fbar .sel2[data-chg=per]{min-width:150px}.fbar .sel2[data-chg=a]{max-width:190px}}
+@media(max-width:1640px){.pt th.dh,.pt td.dc{min-width:27px!important;width:27px!important}}
+@media(max-width:700px){.pt td.sn:not([colspan]){white-space:normal!important;text-overflow:clip;font-size:12px;line-height:1.3}#tbox{top:auto;bottom:16px!important;left:10px!important;right:10px!important;transform:none!important}}
+/* ===== v10 ===== */
+.deccard{position:sticky;top:46px;z-index:25;box-shadow:0 6px 14px rgba(15,37,71,.12)}
+.deccard .dec{padding:10px 16px}.deccard .ch{padding:9px 16px}
+.pt td.cmtd .em,.pt td.cmtd .pk,.pt td.cmtd>*{outline:2px solid #E8A23A;outline-offset:1px}
+.pt td.cmtd{background:#FFF6DB!important}
+.pt tr.band td.sn{background:#F4F7FB!important}.pt tr.band.need td.sn{background:#FDEDEC!important}
+@media(max-width:700px){.hph{display:none}.deccard{top:40px}.deccard .ch .m{display:none}}
+/* ===== v11: CTU-style animated login ===== */
+#login{--accent:#2864B4;--navy:#173B70;--ln:#DCE4EF;--ink2:#718096;--ink3:#9AA6B8;--good:#1E8A5A;--goodS:#E5F4EC;--bad:#C2362B;position:fixed;inset:0;background:#081833;z-index:50;overflow-x:hidden;overflow-y:auto}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(120px,80px) scale(1.15)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-140px,-60px) scale(.9)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,-120px)}}
+@keyframes gridmove{to{background-position:48px 48px}}
+@keyframes rise{0%{opacity:0;transform:translateY(26px) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes fadeL{0%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:none}}
+@keyframes shimmer{0%{left:-60%}60%,100%{left:130%}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(88,166,231,.55)}100%{box-shadow:0 0 0 14px rgba(88,166,231,0)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(-2deg)}}
+@keyframes scan{0%{top:8%}100%{top:88%}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes dot{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes calp{0%,100%{opacity:.35;transform:scale(.86)}45%,60%{opacity:1;transform:scale(1)}}
+#login:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;animation:gridmove 6s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%);pointer-events:none}
+#login .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.75;pointer-events:none}
+#login .b1{width:520px;height:520px;background:#2864B4;left:-120px;top:-140px;animation:drift1 14s ease-in-out infinite}
+#login .b2{width:460px;height:460px;background:#0FA3A3;right:30%;bottom:-180px;animation:drift2 17s ease-in-out infinite;opacity:.45}
+#login .b3{width:380px;height:380px;background:#E91E8C;left:32%;top:20%;animation:drift3 19s ease-in-out infinite;opacity:.22}
+#login .lshell{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:40px;padding:40px clamp(16px,5vw,80px) 64px;max-width:1380px;margin:0 auto}
+#login .lhero{color:#fff;animation:fadeL .9s cubic-bezier(.2,.8,.2,1) both}
+#login .mk2{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,#58A6E7,#2864B4);font-weight:800;font-size:15px;letter-spacing:.04em;animation:pulse 2.4s infinite}
+#login .eyb{margin-top:22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8FB7E6;font-weight:700}
+#login .lhero h2{font-size:clamp(28px,3.4vw,44px);line-height:1.12;font-weight:800;margin-top:10px;letter-spacing:-.01em}
+#login .lhero h2 em{font-style:normal;background:linear-gradient(90deg,#7CC4FF,#5EE0C1);-webkit-background-clip:text;background-clip:text;color:transparent}
+#login .lhero p{color:#B7C7DD;font-size:14.5px;line-height:1.6;margin-top:14px;max-width:470px}
+#login .vizw{position:relative;margin-top:30px;width:min(520px,100%)}
+#login .viz{position:relative;height:214px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);padding:18px 18px 14px;overflow:hidden}
+#login .vh{display:flex;justify-content:space-between;font-size:10.5px;color:#9FB4D2;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+#login .vh b{color:#5EE0C1;letter-spacing:0;font-size:12px}
+#login .vh b i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5EE0C1;margin-right:6px;animation:dot 1.2s infinite}
+#login .calg{position:absolute;left:18px;right:18px;top:44px;bottom:36px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);gap:6px}
+#login .calg i{border-radius:5px;animation:calp 3.2s ease-in-out infinite}
+#login .calg i.ok{background:linear-gradient(180deg,#5EE0C1,#1E8A5A)}#login .calg i.am{background:linear-gradient(180deg,#FFC870,#B26A00)}#login .calg i.rd{background:linear-gradient(180deg,#FF8F86,#C2362B)}#login .calg i.gy{background:rgba(255,255,255,.16)}
+#login .hrs{position:absolute;left:18px;right:18px;bottom:12px;display:flex;justify-content:space-between;font-size:10px;color:#7F95B5}
+#login .scanl{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#5EE0C1,transparent);opacity:.7;animation:scan 3.2s ease-in-out infinite alternate;z-index:2}
+#login .stats{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+#login .stats div{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);animation:rise .8s both}
+#login .stats div:nth-child(2){animation-delay:.15s}#login .stats div:nth-child(3){animation-delay:.3s}
+#login .stats b{display:block;font-size:17px;color:#fff}#login .stats span{font-size:11px;color:#9FB4D2}
+#login .rcpt{position:absolute;z-index:3;right:-30px;top:-74px;width:92px;padding:10px 9px;border-radius:8px;background:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);animation:floaty 5s ease-in-out infinite;font-size:8px;color:#556;line-height:1.7;font-family:Consolas,monospace}
+#login .rcpt b{display:block;font-size:8.5px;color:#173B70;text-align:center;border-bottom:1px dashed #ccd;margin-bottom:3px}
+#login .rr{display:flex;justify-content:space-between}
+#login .ticker{position:fixed;left:0;right:0;bottom:0;height:34px;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);background:rgba(4,12,28,.7);z-index:2}
+#login .ticker div{display:flex;gap:42px;white-space:nowrap;width:max-content;animation:ticker 38s linear infinite;line-height:34px;font-size:11px;color:#9FB4D2;padding-left:42px}
+#login .ticker b{color:#fff}#login .ticker .g{color:#5EE0C1}#login .ticker .rd{color:#FF8F86}
+#login .lcard{position:relative;width:100%;max-width:420px;justify-self:center;background:#fff;border-radius:22px;padding:34px 34px 24px;box-shadow:0 50px 100px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.4);animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
+#login .lcard:before{content:"";position:absolute;inset:-1px;border-radius:23px;padding:1px;background:linear-gradient(140deg,#58A6E7,transparent 40%,transparent 60%,#5EE0C1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+#login .lcard h1{font-size:21px;font-weight:800;color:#0F2547;margin-top:6px}
+#login .lcard p.sub{color:var(--ink2);font-size:13px;margin:4px 0 14px;line-height:1.5}
+#login .lbl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700;display:block;margin-top:8px}
+#login form>*,#login .fpw>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+#login form>*:nth-child(2){animation-delay:.08s}#login form>*:nth-child(3){animation-delay:.16s}#login form>*:nth-child(4){animation-delay:.24s}#login form>*:nth-child(5){animation-delay:.32s}#login form>*:nth-child(6){animation-delay:.4s}#login form>*:nth-child(7){animation-delay:.48s}#login form>*:nth-child(8){animation-delay:.56s}#login form>*:nth-child(n+9){animation-delay:.64s}
+#login .field{width:100%;margin:6px 0 4px;padding:12px 13px 12px 40px;border-radius:11px;background-color:#F5F8FC;background-repeat:no-repeat;background-position:13px center;border:1.5px solid #E1E8F2;transition:border-color .2s,box-shadow .25s;font:inherit;font-size:14px;color:var(--ink)}
+#login .field:focus{outline:none;border-color:var(--accent);background-color:#fff;box-shadow:0 0 0 4px rgba(40,100,180,.14)}
+#login .ic-mail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239AA6B8' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-10 6L2 7'/%3E%3C/svg%3E")}
+#login .ic-lock{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239AA6B8' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect x='3' y='11' width='18' height='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E")}
+#login .eye{position:absolute;right:12px;top:18px;border:0;background:none;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer}
+#login .lk{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 2px}#login .lk a{color:var(--accent);font-weight:700;cursor:pointer;font-size:12.5px;white-space:nowrap}
+#login .hint{font-size:12px;min-height:18px;margin-top:4px;color:var(--ink3)}#login .hint.err{color:var(--bad);font-weight:600}
+#login .pbtn{position:relative;overflow:hidden;width:100%;border:0;color:#fff;padding:13px;border-radius:11px;font:inherit;font-size:14px;font-weight:700;letter-spacing:.02em;margin-top:8px;cursor:pointer;background:linear-gradient(135deg,#173B70,#2864B4);box-shadow:0 12px 24px -10px rgba(40,100,180,.7);transition:transform .15s,box-shadow .2s}
+#login .pbtn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 3s ease-in-out infinite}
+#login .pbtn:hover{transform:translateY(-2px)}#login .pbtn.alt{background:#fff;color:var(--accent);border:1px solid var(--ln);box-shadow:none}#login .pbtn.alt:after{display:none}
+#login .rules{display:grid;gap:3px;margin:8px 0 2px}#login .rules span{color:var(--ink3);font-size:12px}#login .rules span:before{content:"○ "}#login .rules span.ok{color:var(--good)}#login .rules span.ok:before{content:"✓ "}
+#login .demo{margin-top:12px;font-size:12px;color:var(--ink2);border:1px dashed var(--ln);border-radius:9px;padding:7px 10px}#login .demo summary{cursor:pointer;font-weight:700;color:var(--accent)}
+#login .demo div{margin-top:6px;line-height:1.7}#login .demo a{display:block;cursor:pointer;color:var(--navy)}#login .demo a:hover{text-decoration:underline}
+#login .lsig{text-align:center;font-size:11.5px;color:var(--ink3);margin-top:14px}
+#login .secure{display:flex;justify-content:center;gap:6px;align-items:center;font-size:11px;color:var(--ink3);margin-top:6px}#login .secure i{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--goodS)}
+@media(max-width:900px){#login .lshell{grid-template-columns:1fr;padding-top:24px}#login .vizw,#login .lhero p,#login .stats{display:none}#login .lhero{text-align:center}}
+@media(prefers-reduced-motion:reduce){#login *,#login:before{animation:none!important}}
+/* ===== v11: view-as, Y/N, leave/CO, users ===== */
+.viewas{background:repeating-linear-gradient(-45deg,#FFF4D6 0 12px,#FFEBB0 12px 24px);color:#7A5A00;text-align:center;padding:7px;font-weight:600;font-size:13px}
+.viewas button{margin-left:12px;border:1px solid #C9A227;background:#fff;border-radius:6px;padding:3px 12px;font:inherit;font-weight:700;color:#7A5A00;cursor:pointer}
+.yn{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:middle;font-size:11.5px;color:var(--mut)}
+.yn button{border:1.5px solid var(--line);background:#fff;border-radius:6px;min-width:26px;padding:1px 6px;font:inherit;font-weight:800;font-size:12px;color:var(--mut);cursor:pointer}
+.yn button.on.y{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}.yn button.on.n{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.dt.c{background:#F1EAFA;color:#6A3FA0}
+.btn.pk2{border-color:#6A3FA0;color:#6A3FA0}
+.dtopt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.dtopt label{border:1.5px solid var(--line);border-radius:9px;padding:9px 10px;cursor:pointer;font-size:13.5px;display:flex;gap:8px;align-items:center}
+.dtopt label:has(input:checked){border-color:var(--blue);background:var(--blue-l)}
+.dtopt b{display:inline-block;min-width:28px;color:var(--blue-d)}
+.g2f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vabar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+#login .ticker .rd,#login .ticker .g{background:none}
+
+/* ===== v12: KPI-style login (VMM logo, captcha, forgot / first-time password mail) ===== */
+.login{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;background:radial-gradient(1200px 700px at 15% 10%,#1E7BE0 0%,#1565C0 40%,#0B3D91 100%);color:#fff;font-family:Roboto,var(--font);z-index:50}
+.login:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:46px 46px;animation:lgrid 7s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 30% 40%,#000 25%,transparent 75%);pointer-events:none}
+@keyframes lgrid{to{background-position:46px 46px,46px 46px}}
+.login .lblob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none;animation:lfloat 14s ease-in-out infinite alternate}
+.login .lblob.b1{width:420px;height:420px;background:#E91E8C;left:-120px;bottom:-140px}.login .lblob.b2{width:360px;height:360px;background:#42A5F5;right:28%;top:-120px;animation-delay:-5s}.login .lblob.b3{width:300px;height:300px;background:#7C4DFF;right:-80px;bottom:10%;animation-delay:-9s;opacity:.3}
+@keyframes lfloat{to{transform:translate(40px,-30px) scale(1.12)}}
+.login .lshell{position:relative;min-height:calc(100vh - 38px);display:flex;align-items:center;justify-content:center;gap:48px;padding:32px 28px;max-width:1240px;margin:0 auto}
+.login .lhero{flex:1 1 560px;max-width:640px;min-width:0}
+.login .llogo{display:inline-flex;background:#fff;border-radius:10px;padding:6px 10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.login .llogo img{height:30px;display:block}
+.login .leyb{margin-top:16px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;opacity:.8;font-weight:600}
+.login .lhero h2{font-size:clamp(28px,3.3vw,42px);line-height:1.12;margin:8px 0 10px;font-weight:800;letter-spacing:-.5px}
+.login .lhero h2 em{font-style:normal;background:linear-gradient(90deg,#FF7AC0,#FFD3EA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login .lhero p.ld{font-size:15px;opacity:.86;max-width:560px;margin:0 0 18px}
+.login .bnr{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 18px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 20px 50px rgba(0,0,0,.2);min-height:250px;overflow:hidden}
+.login .bnr .live{position:absolute;right:16px;top:14px;font-size:11px;font-weight:700;letter-spacing:.8px;display:flex;align-items:center;gap:6px;opacity:.9}
+.login .bnr .live i{width:8px;height:8px;border-radius:50%;background:#4CEB8B;box-shadow:0 0 0 0 rgba(76,235,139,.7);animation:lpulse 1.6s infinite}
+@keyframes lpulse{70%{box-shadow:0 0 0 9px rgba(76,235,139,0)}100%{box-shadow:0 0 0 0 rgba(76,235,139,0)}}
+.login .slide{position:absolute;inset:16px 18px 40px;opacity:0;transform:translateX(26px);transition:opacity .6s,transform .6s;display:flex;gap:18px;align-items:center}
+.login .slide.on{opacity:1;transform:none;position:relative;inset:auto}
+.login .slide .st{flex:0 0 190px}.login .slide .st b{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#FFB3DA}.login .slide .st h3{margin:4px 0 6px;font-size:19px;line-height:1.2}.login .slide .st span{font-size:12.5px;opacity:.82}
+.login .slide svg{flex:1 1 auto;min-width:0;height:190px}
+.login .dots{display:flex;gap:6px;margin-top:10px}.login .dots button{width:22px;height:5px;border-radius:3px;border:0;background:rgba(255,255,255,.3);cursor:pointer;padding:0}.login .dots button.on{background:#E91E8C;width:34px}
+.login .lstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.login .lstats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.login .lstats b{display:block;font-size:20px;font-weight:800}.login .lstats span{font-size:11.5px;opacity:.8}
+.login .lcard{flex:0 0 400px;max-width:400px;width:100%;background:#fff;color:#1A2130;border-radius:18px;padding:26px 26px 18px;box-shadow:0 28px 60px rgba(0,0,0,.3);position:relative;animation:lin .6s ease-out}
+@keyframes lin{from{opacity:0;transform:translateY(16px)}}
+.login .lcard .lc-logo{display:flex;justify-content:center;margin-bottom:12px}.login .lcard .lc-logo img{height:38px}
+.login .lcard .ey{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#5A6472;font-weight:700;text-align:center}
+.login .lcard h1{margin:4px 0 2px;font-size:22px;font-weight:800;color:#0D47A1;text-align:center}
+.login .lcard .sb{font-size:13px;color:#5A6472;text-align:center;margin:0 0 14px}
+.login .lcard label.lb{display:block;font-size:12px;font-weight:700;color:#37474F;margin:10px 0 4px}
+.login .lin{position:relative}
+.login .lin input{width:100%;font-size:15px;padding:11px 12px 11px 38px;border:1.5px solid #CFD6E0;border-radius:10px;background:#fff;color:#1A2130;transition:border-color .2s,box-shadow .2s}
+.login .lin input:focus{outline:none;border-color:#1565C0;box-shadow:0 0 0 3px rgba(21,101,192,.15)}
+.login .lin svg.ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#90A4AE;pointer-events:none}
+.login .lin .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#1565C0;cursor:pointer;padding:6px;border-radius:8px;display:flex}
+.login .lin .eye svg{width:20px;height:20px}.login .lin.pw input{padding-right:42px}
+.login .capr{display:flex;gap:8px;align-items:center}.login .capr .cap{flex:0 0 170px;height:46px;border-radius:8px;overflow:hidden;background:#EEF3FB;user-select:none}.login .capr .cap svg{display:block}
+.login .capr button{border:1.5px solid #CFD6E0;background:#fff;border-radius:10px;width:44px;height:46px;cursor:pointer;color:#1565C0;font-size:20px}
+.login .capr .lin{flex:1}.login .capr .lin input{padding-left:12px;text-transform:uppercase;letter-spacing:3px;font-weight:700}
+.login .lrow{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px;font-size:13px}
+.login .lrow label{display:flex;gap:6px;align-items:center;color:#37474F;cursor:pointer}.login .lrow input{accent-color:#E91E8C;width:16px;height:16px}
+.login .lrow a,.login .lfirst a{color:#E91E8C;font-weight:700;cursor:pointer;text-decoration:none}.login .lrow a:hover,.login .lfirst a:hover{text-decoration:underline}
+.login .lbtn{width:100%;margin-top:12px;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(90deg,#E91E8C,#C2185B);cursor:pointer;box-shadow:0 8px 20px rgba(233,30,140,.3);transition:transform .15s,box-shadow .15s}
+.login .lbtn:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(233,30,140,.38)}.login .lbtn:disabled{opacity:.6;cursor:wait;transform:none}
+.login .lbtn.alt{background:#fff;color:#1565C0;border:1.5px solid #1565C0;box-shadow:none}
+.login .lmsg{border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;margin:6px 0}.login .lmsg.e{background:#FDEDEC;color:#C0392B}.login .lmsg.k{background:#E9F5EC;color:#1E8E3E}.login .lmsg.i{background:#EAF3FC;color:#0D47A1;font-weight:500}
+.login .lfirst{text-align:center;font-size:13px;color:#5A6472;margin-top:12px}
+.login .lfoot{text-align:center;font-size:12px;color:#5A6472;margin-top:14px;padding-top:12px;border-top:1px solid #EEF1F5}.login .lfoot b{color:#0D47A1}
+.login .lsec{display:flex;justify-content:center;align-items:center;gap:6px;font-size:11px;color:#1E8E3E;margin-top:6px}.login .lsec i{width:7px;height:7px;border-radius:50%;background:#1E8E3E}
+.login .lrules{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.login .lrules span{font-size:11.5px;padding:3px 8px;border-radius:20px;background:#F1F3F6;color:#5A6472}.login .lrules span.ok{background:#E9F5EC;color:#1E8E3E}
+.login .ltick{position:relative;height:38px;background:rgba(0,0,0,.22);overflow:hidden;white-space:nowrap;display:flex;align-items:center;font-size:12.5px;border-top:1px solid rgba(255,255,255,.12)}
+.login .ltick div{display:inline-block;animation:ltk 60s linear infinite;padding-left:100%}.login .ltick span{margin-right:38px;opacity:.88}.login .ltick b{color:#FFB3DA;margin-left:6px}
+@keyframes ltk{to{transform:translateX(-100%)}}
+.login .an-bar{transform-origin:bottom;animation:abar 2.4s ease-in-out infinite alternate}@keyframes abar{from{transform:scaleY(.55)}.login to{transform:scaleY(1)}}@keyframes abarx{from{transform:scaleX(.25)}.login to{transform:scaleX(1)}}
+.login .an-dot{animation:adot 3s ease-in-out infinite alternate}@keyframes adot{to{transform:translate(4px,-6px)}}
+.login .an-line{stroke-dasharray:420;stroke-dashoffset:420;animation:aline 3.2s ease-out infinite}@keyframes aline{60%,100%{stroke-dashoffset:0}}
+.login .lbh{font-weight:500;color:#78909C;font-size:11px}
+.login .lcard .demo{margin-top:12px;font-size:12px;color:#5A6472;border:1px dashed #CFD6E0;border-radius:9px;padding:7px 10px}.login .demo summary{cursor:pointer;font-weight:700;color:#1565C0}
+.login .demo div{margin-top:6px;line-height:1.7}.login .demo a{display:block;cursor:pointer;color:#0D47A1}.login .demo a:hover{text-decoration:underline}
+.login .lcard{font-family:Roboto,var(--font)}
+.top .logo{padding:5px 8px;display:flex;align-items:center}.top .logo img{height:28px;display:block}
+
+.login{display:block;padding:0;min-height:0}
+.pt th.dh.unp b,.pt th.dh.unp span{color:#fff}
+.pt th.dh.wo{background:#cfd6e0}.pt th.dh.wo b,.pt th.dh.wo span{color:#4b5563}
+/* ================= v28: compact look like MCT (desktop) ================= */
+@media(min-width:701px){
+body{font-size:12.5px}
+.top{padding:7px 20px;gap:12px}.top .logo img{height:22px}.top .logo{padding:4px 7px;border-radius:7px}
+.top h1{font-size:15px}.top .s{font-size:11px;margin-top:0}
+.top .chip{padding:4px 10px;font-size:11.5px}.av{width:26px;height:26px;font-size:12px}.user{font-size:12px}
+.tabs{padding:0 20px;gap:2px}.tabs div{padding:8px 13px;font-size:12.5px;border-radius:7px 7px 0 0}
+.wrap{padding:10px 20px 30px}
+.fbar{gap:8px;margin-bottom:10px}
+.sel2{padding:5px 9px;font-size:12px;border-radius:6px;min-width:130px}
+.rad{padding:2px;border-radius:6px}.rad span{font-size:11px;padding:0 6px}.rad label{padding:3px 10px;font-size:12px;border-radius:5px}
+.btn{padding:4px 10px;font-size:12px;border-radius:6px;border-width:1px}.btn.sm{padding:2px 8px;font-size:11px}
+.kpis{gap:8px;margin-bottom:10px}
+.kpi{padding:6px 10px 6px 14px;border-radius:7px}
+.kpi:after{left:0;top:0;bottom:0;right:auto;width:4px;height:auto}
+.kpi .l{font-size:10.5px;letter-spacing:.4px}.kpi .v{font-size:19px;margin:1px 0 0;line-height:1.25}.kpi .v small{font-size:12px}
+.kpi .d{font-size:11px;line-height:1.35}.kpi .kf{position:absolute;right:8px;top:6px;margin:0;padding:0;font-size:10.5px}
+.card{border-radius:8px;margin-bottom:10px}
+.ch{gap:8px;padding:8px 12px}.ch h2{font-size:13.5px}.ch .m{font-size:11.5px}
+th{font-size:11.5px;padding:5px 8px}th.g{font-size:10.5px}
+td{font-size:12.5px;padding:4px 8px}td .sm{font-size:11px}
+.tg{font-size:11px;padding:1px 6px;border-radius:5px}
+.note{font-size:11px;padding:6px 12px}
+.pl{padding:3px 10px;font-size:12px}
+}
+.mtd{font-size:11px;color:var(--mut);white-space:nowrap;margin-left:4px}
+@media(min-width:701px){
+.prof{border-radius:8px;margin-bottom:10px}.prof>div{padding:6px 10px}
+.prof .l{font-size:10.5px}.prof .v{font-size:18px;margin-top:0;line-height:1.25}.prof .nm{font-size:14px}.prof .pm{font-size:11px;line-height:1.35}
+.psub{font-size:11px}
+table.regt,table.regm{table-layout:fixed}table.regt td,table.regm td{white-space:normal;overflow-wrap:anywhere;vertical-align:middle;line-height:1.4}
+table.regt th{white-space:normal;line-height:1.25}table.regm th{white-space:normal;line-height:1.25}
+table.regt th:nth-child(1){width:11%}table.regt th:nth-child(2){width:15%}table.regt th:nth-child(3){width:15%}table.regt th:nth-child(4){width:6%}table.regt th:nth-child(5){width:6%}table.regt th:nth-child(6){width:5%}table.regt th:nth-child(7){width:13%}table.regt th:nth-child(8){width:13%}table.regt th:nth-child(9){width:11%}table.regt th:nth-child(10){width:5%}
+table.regm th:nth-child(1){width:7%}table.regm th:nth-child(2){width:4%}table.regm th:nth-child(3){width:17%}table.regm th:nth-child(4){width:17%}table.regm th:nth-child(5){width:6%}table.regm th:nth-child(6){width:6%}table.regm th:nth-child(7){width:5%}table.regm th:nth-child(8){width:16%}table.regm th:nth-child(9){width:22%}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+table.regt td .tg,table.regm td .tg{white-space:nowrap}
+}
+.autot td{vertical-align:middle}.autot .rad label{padding:2px 10px}
+.pt td.dc.woc:hover{background:#FCE4EF}.pt td.dc.woc:hover .em{border-color:var(--pink)}
+
+/* ---- RR v1 additions ---- */
+.rr-login{min-height:100vh;background:radial-gradient(1200px 700px at 15% 10%,#1E7BE0 0%,#1565C0 40%,#0B3D91 100%);display:flex;align-items:center;justify-content:center;gap:70px;padding:30px;color:#fff;font-family:Roboto,var(--font)}
+.rr-hero{max-width:560px}.rr-hero .lg{background:#fff;border-radius:10px;padding:8px 12px;display:inline-block}.rr-hero .lg img{height:34px;display:block}
+.rr-hero .k{font-size:12px;letter-spacing:2.5px;font-weight:700;margin:14px 0 8px;color:#CFE0F7}
+.rr-hero h1{font-size:44px;line-height:1.1;font-weight:800;margin:0}.rr-hero h1 em{font-style:normal;color:#F48FC6}
+.rr-hero p{font-size:16px;line-height:1.55;color:#DCE8F8;margin:14px 0 22px}
+.rr-st{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rr-st div{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);border-radius:12px;padding:12px}
+.rr-st b{display:block;font-size:22px}.rr-st span{font-size:12px;color:#CFE0F7}
+.rr-card{background:#fff;color:var(--ink);border-radius:18px;padding:30px 28px;width:400px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.rr-card .lgc{text-align:center}.rr-card .lgc img{height:40px}
+.rr-card .kk{text-align:center;font-size:11px;letter-spacing:2px;font-weight:700;color:#4b5563;margin-top:12px}
+.rr-card h2{text-align:center;color:#0D47A1;font-size:23px;margin:6px 0 4px}.rr-card .sb{text-align:center;color:var(--mut);font-size:13px;margin-bottom:18px}
+.rr-card label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px}
+.rr-card input{width:100%;border:1.5px solid #CFD6E0;border-radius:10px;padding:12px 14px;font:inherit;font-size:15px}
+.rr-card input.pin{letter-spacing:10px;font-weight:700}
+.rr-card .err{color:var(--red);font-size:12.5px;margin-top:8px;min-height:16px}
+.rr-card .demo{margin-top:14px;font-size:12px;color:var(--mut);border:1px dashed var(--line);border-radius:9px;padding:8px 10px;line-height:1.8}
+.rr-card .demo a{color:var(--blue-d);cursor:pointer;display:block}
+.rr-card .lbtn{width:100%;margin-top:6px;border:0;border-radius:10px;padding:13px;font:inherit;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(90deg,#E91E8C,#C2185B);cursor:pointer;box-shadow:0 8px 20px rgba(233,30,140,.3)}
+.rr-card .sig{text-align:center;font-size:11.5px;color:var(--mut);margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+table.ent{table-layout:fixed}table.ent td{white-space:normal;vertical-align:top;line-height:1.4}
+table.ent td.rv{font-size:12.5px;color:#2b3340}
+.fi{width:100%;border:1px solid #CFD6E0;border-radius:6px;padding:5px 7px;font:inherit;font-size:12.5px;background:#FFFDF5}
+textarea.fi{resize:vertical;min-height:46px}
+.fi.bad{border-color:var(--red);background:var(--red-l)}
+.fi:focus{outline:2px solid #90CAF9;border-color:var(--blue)}
+th.ed{background:#FFF1C7;color:#7A4A00}
+.star{color:#C0392B;font-weight:800}
+.sv{font-size:11px;color:var(--ok);font-weight:700}.sv.p{color:var(--amb)}
+tr.zrow td{background:#EAF0F8;font-weight:800;color:var(--blue-d)}tr.arow td{background:#F6F9FD;font-weight:700}
+td.w0{color:#C6CCD5}td.w1{background:#FFF4E0;color:var(--amb);font-weight:700}td.w2{background:#FDEDEC;color:var(--red);font-weight:800}
+.empty{text-align:center;padding:40px;color:var(--mut)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0B1E3F;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:99;display:none}
+</style></head><body>
+<div id="app"></div><div class="toast" id="toast"></div>
+<style>
+.gx{min-width:2350px;table-layout:fixed}.gx td{white-space:normal;vertical-align:top;line-height:1.4}
+.nx{min-width:2060px;table-layout:fixed}.nx td{vertical-align:top}
+.stk1{position:sticky;left:0;z-index:1;background:#fff}.stk2{position:sticky;left:70px;z-index:1;background:#fff;box-shadow:2px 0 0 #E6EDF6}
+.gx thead th,.nx thead th{position:sticky;top:0;z-index:2;white-space:normal;line-height:1.25;vertical-align:bottom}
+.gx thead th.stk1,.gx thead th.stk2,.nx thead th.stk1{z-index:4;background:var(--th)}
+.gx thead th.stk1,.nx thead th.stk1{left:0}.gx thead th.stk2{left:70px}
+.nx .stk1{left:0}
+.secs{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px;margin-bottom:16px}
+.sec2{background:#fff;border:1px solid #E6EDF6;border-radius:12px;padding:16px 18px;cursor:pointer;position:relative;overflow:hidden}
+.sec2:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(21,101,192,.12)}
+.sec2:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--k,var(--blue))}
+.sec2 .h{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--blue-d);font-size:15px}.sec2 .h .go{margin-left:auto;font-size:12px;color:var(--pink)}
+.sec2 .nums{display:flex;gap:22px;margin:10px 0 8px}.sec2 .nums div{font-size:11.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.sec2 .nums b{display:block;font-size:24px;color:var(--ink);letter-spacing:0;text-transform:none}
+.bar2{height:7px;background:#EEF1F5;border-radius:6px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--ok)}
+.subbox{background:#fff;border:1px solid #E6EDF6;border-radius:12px;padding:16px 18px}
+.subbox .h{font-weight:800;color:var(--blue-d);font-size:15px;margin-bottom:8px}
+.ck{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}.ck .d{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:#C6CCD5}.ck .d.y{background:var(--ok)}
+.subbox .btn{width:100%;margin-top:10px;padding:10px}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.adm{outline:2px dashed var(--pur);outline-offset:-2px}
+td.hot{background:#FDEDEC;color:var(--red);font-weight:800}
+.rr-card .lks{display:flex;justify-content:space-between;margin-top:12px}
+.rr-card .lk{color:var(--blue-d);font-size:13px;font-weight:700;cursor:pointer;display:block;margin-top:10px;text-align:center}
+.rr-card .lks .lk{margin-top:0}
+.idc{display:flex;gap:12px;align-items:center;background:#F3F7FD;border:1px solid #D6E3F5;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:#4b5563;line-height:1.5}
+.idc b{color:var(--ink)}.av2{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
+.okc{display:flex;gap:12px;align-items:flex-start;background:#EAF6EE;border:1px solid #BFE3CB;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;margin:6px 0 14px}
+.okc .ic{width:36px;height:36px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+.rules{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--mut);line-height:1.7}
+.gx .fi,.nx .fi{display:block}
+.gx textarea.fi,.nx textarea.fi{min-height:64px;font-size:13px;line-height:1.45}
+.gx thead tr.rh1 th{top:0;height:30px;padding:4px 8px}.gx thead tr.rh2 th{top:30px}
+.gtg{width:22px;height:22px;border:1.5px solid var(--blue);border-radius:4px;background:#fff;color:var(--blue);font-weight:800;font-size:14px;line-height:16px;cursor:pointer;padding:0;vertical-align:middle}
+.gtg:hover{background:var(--blue);color:#fff}
+th.gbh{border-top:3px solid var(--blue)!important}td.gcol,th.gcol{background:#F3F6FA!important;border-left:2px solid #C9D6EA;border-right:2px solid #C9D6EA}
+td.gb{background:#FBFCFE}
+.sbar{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E6EDF6;border-left:4px solid var(--pink);border-radius:10px;padding:9px 14px;margin-bottom:12px;font-size:13px}
+.sbar .ck{margin:0}.sbar.done{border-left-color:var(--ok)}
+.mdl{position:fixed;inset:0;background:rgba(11,30,63,.55);display:grid;place-items:center;z-index:90}
+.mdl .bx{background:#fff;border-radius:14px;width:720px;max-width:94vw;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.mdl .hd{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:800;color:var(--blue-d);font-size:16px;display:flex;align-items:center}
+.mdl .mt{padding:12px 18px;font-size:13px;line-height:1.7}.mdl .mt b{display:inline-block;width:70px;color:var(--mut)}
+.mdl .att{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px;margin:2px 0}
+.mdl .ft{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.ps{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;margin-bottom:16px}
+.ps table td,.ps table th{padding:6px 9px}.ps th{white-space:normal;line-height:1.25;vertical-align:bottom}.ps .card{margin-bottom:0}
+.ps td.gt,.ps tr.tot td{background:#F6F9FD;font-weight:800}
+th.npsg{background:#F1EAFA!important;color:var(--pur)!important}
+</style>
+<style>
+.loading{min-height:100vh;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;font:15px Roboto,sans-serif;color:var(--mut);text-align:center}
+.spin{width:38px;height:38px;border:4px solid #D6E3F5;border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.subbox input[type=file]{font-size:12.5px;margin:4px 0 6px;max-width:100%}
+.rr-card button.lbtn[disabled]{opacity:.6;cursor:wait}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script>
+/* =====================================================================================
+   Google NPS Review · v7 (live)  ·  Firebase project: vmm-review-remarks
+   Data: Firestore  ·  Login: Firebase Auth (company mail ID + own 6-digit PIN)
+   Mails: written to /mailq, sent by Outlook VBA (modGNRSender) on admin PCs
+   ===================================================================================== */
+const firebaseConfig={apiKey:"AIzaSyBKJBgjEcNYJAyCWrJx1tnEFYmD0yEXBSE",authDomain:"vmm-review-remarks.firebaseapp.com",projectId:"vmm-review-remarks",storageBucket:"vmm-review-remarks.firebasestorage.app",messagingSenderId:"484350004448",appId:"1:484350004448:web:149b0f919f138f824e5485"};
+const ADMIN_MAILS=['shubhendu.sinha@vishalretail.co.in','aishveriya.arora@vishalretail.co.in'];
+const APP_VER='v7';
+const LOGO='data:image/jpeg;base64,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';
+const ALLCL=['Behaviour','Cash Till delays','General /Not specified','Merchandise Quality issues','Hygiene / Maintenance','AC problems','UPI Issue'];
+const BCL=['Behaviour','Cash Till delays'];
+const BC=c=>c==='Behaviour'||c==='Cash Till delays';
+const ACT=['No Action','PIP & Samvriddhi Loss','Separation'];
+const NEEDEMP=a=>a&&a!=='No Action';
+const NPS_RC=['Bad Quality products','Basket not available','Clothes in trial room','Crowded trial room','Poor Staff Behaviour','Product not available','Store not clean','Very slow billing'];
+
+/* ---------- state ---------- */
+let G=[],N=[],HIST=[],WKS=[],CUR='',W={},USERS=[],HB=[],SCHED=[],MAILQ=[];
+const E={},SUB={};
+const ZFM={},AMS={},AMAIL={},ZMAIL={};
+const S={role:null,me:null,name:'',mail:'',tab:'sum',z:'',a:'',cls:'BC',st:'all',rep:'2',gx:false,ls:'login'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+function toast(m,ms){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms||2800)}
+const fmtD=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+' '+s.slice(11,16):'';
+const nowStr=()=>new Date().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const mask=m=>{if(!m)return '—';const [u,d]=m.split('@');return u.slice(0,2)+'•'.repeat(Math.max(3,u.length-2))+'@'+d};
+
+/* =====================================================================================
+   DB layer
+   ===================================================================================== */
+const DB=(()=>{
+ let app,auth,fs,sec;
+ const ts=()=>firebase.firestore.FieldValue.serverTimestamp();
+ function init(){app=firebase.initializeApp(firebaseConfig);auth=firebase.auth();fs=firebase.firestore();
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}
+ const lower=s=>String(s||'').trim().toLowerCase();
+ async function lookup(id){id=String(id||'').trim();if(!id)return null;
+  const key=id.includes('@')?lower(id):id.toUpperCase();
+  if(ADMIN_MAILS.includes(lower(id)))return lower(id);
+  const d=await fs.doc('lookup/'+key.replace(/\//g,'_')).get();return d.exists?d.data().mail:null}
+ async function signIn(mail,pin){return auth.signInWithEmailAndPassword(lower(mail),pin)}
+ async function sendPinLink(mail){mail=lower(mail);
+  // make sure an Auth account exists (random password, only the mail owner can replace it via the link)
+  if(!sec)sec=firebase.initializeApp(firebaseConfig,'sec');
+  try{const r=crypto.getRandomValues(new Uint32Array(4)).join('x');await sec.auth().createUserWithEmailAndPassword(mail,'Tmp#'+r);await sec.auth().signOut()}
+  catch(e){if(e.code!=='auth/email-already-in-use')console.warn(e.code)}
+  return auth.sendPasswordResetEmail(mail,{url:location.origin+location.pathname})}
+ const verifyCode=c=>auth.verifyPasswordResetCode(c);
+ const confirmPin=(c,p)=>auth.confirmPasswordReset(c,p);
+ const signOut=()=>auth.signOut();
+ const onAuth=f=>auth.onAuthStateChanged(f);
+ async function profile(mail){mail=lower(mail);
+  if(ADMIN_MAILS.includes(mail)){const d=await fs.doc('users/'+mail).get();return Object.assign({role:'Admin',code:mail===ADMIN_MAILS[0]?'ADMIN1':'ADMIN2',name:mail===ADMIN_MAILS[0]?'Shubhendu Sinha':'Aishveriya Arora',mail},d.exists?d.data():{},{role:'Admin'})}
+  const d=await fs.doc('users/'+mail).get();return d.exists?d.data():null}
+ async function touchLogin(mail){try{await fs.doc('users/'+lower(mail)).update({pinSet:true,lastLogin:ts()})}catch(e){}}
+ const qs=async q=>(await q.get()).docs.map(d=>Object.assign({id:d.id},d.data()));
+ async function load(){
+  const meta=(await fs.doc('meta/app').get()).data()||{};
+  const wks=await qs(fs.collection('weeks'));
+  wks.sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+  const cur=meta.curWk||(wks.length?wks[wks.length-1].id:'');
+  const last4=wks.filter(w=>w.id<=cur).slice(-4);
+  const rows=fs.collection('rows');let g=[],n=[],hist=[],subs=[];
+  if(S.role==='Admin'){
+   if(cur){const all=await qs(rows.where('wk','==',cur));g=all.filter(r=>r.type==='G');n=all.filter(r=>r.type==='N')}
+   for(const w of last4)hist.push(...await qs(rows.where('wk','==',w.id).where('type','==','G').where('cl','in',BCL)));
+   if(cur)subs=await qs(fs.collection('subs').where('wk','==',cur));
+  }else if(cur){
+   const f=S.role==='ZFM'?'zc':'amc';
+   g=await qs(rows.where('wk','==',cur).where(f,'==',S.me).where('type','==','G').where('cl','in',BCL));
+   n=await qs(rows.where('wk','==',cur).where(f,'==',S.me).where('type','==','N'));
+   for(const w of last4)hist.push(...await qs(rows.where('wk','==',w.id).where(f,'==',S.me).where('type','==','G').where('cl','in',BCL)));
+   if(S.role==='ZFM')subs=await qs(fs.collection('subs').where('wk','==',cur).where('zc','==',S.me));
+   const own=await fs.doc('subs/'+cur+'_'+S.me).get();if(own.exists)subs.push(Object.assign({id:own.id},own.data()));
+  }
+  return{meta,wks,cur,last4,g,n,hist,subs}}
+ async function adminExtras(){const sm=await fs.doc('meta/storemaster').get();S.smMeta=sm.exists?(({file,stores,ams,zfms})=>({file,stores,ams,zfms}))(sm.data()):null;return{users:await qs(fs.collection('users')),hb:await qs(fs.collection('hb')),sched:await qs(fs.collection('sched')),
+   mailq:(await qs(fs.collection('mailq').orderBy('createdAt','desc').limit(60)))}}
+ const T={};
+ function saveRow(id,patch){T[id]=Object.assign(T[id]||{},patch);clearTimeout(T['_'+id]);
+  T['_'+id]=setTimeout(async()=>{const p=T[id];delete T[id];p.by=S.mail;p.at=ts();
+   try{await fs.doc('rows/'+id).update(p);markSaved(true)}catch(e){markSaved(false,e)}},700);markSaved(null)}
+ async function flush(){const ids=Object.keys(T).filter(k=>!k.startsWith('_'));for(const id of ids){clearTimeout(T['_'+id]);const p=T[id];delete T[id];p.by=S.mail;p.at=ts();await fs.doc('rows/'+id).update(p)}}
+ async function setClass(id,cl){await fs.doc('rows/'+id).update({cl})}
+ async function submit(sub){await flush();const b=fs.batch();
+  b.set(fs.doc('subs/'+sub.wk+'_'+sub.code),Object.assign(sub,{at:ts()}));
+  b.set(fs.collection('mailq').doc(),{type:'submit',wk:sub.wk,code:sub.code,status:'queued',createdAt:ts(),createdBy:S.mail});
+  await b.commit()}
+ async function queue(job){job.status='queued';job.createdAt=ts();job.createdBy=S.mail;return fs.collection('mailq').add(job)}
+ async function writeMany(list){ // list of [path,data,merge]
+  for(let i=0;i<list.length;i+=400){const b=fs.batch();list.slice(i,i+400).forEach(([p,d,m])=>m?b.set(fs.doc(p),d,{merge:true}):b.set(fs.doc(p),d));await b.commit()}}
+ async function deleteWhere(col,field,val){const d=await fs.collection(col).where(field,'==',val).get();
+  for(let i=0;i<d.docs.length;i+=400){const b=fs.batch();d.docs.slice(i,i+400).forEach(x=>b.delete(x.ref));await b.commit()}}
+ async function getDoc(p){const d=await fs.doc(p).get();return d.exists?d.data():null}
+ async function setDoc(p,d,merge){return fs.doc(p).set(d,{merge:!!merge})}
+ async function delDoc(p){return fs.doc(p).delete()}
+ async function publish(wk){const d=await fs.collection('rows').where('wk','==',wk).get();
+  for(let i=0;i<d.docs.length;i+=400){const b=fs.batch();d.docs.slice(i,i+400).forEach(x=>b.update(x.ref,{lock:true}));await b.commit()}
+  await fs.doc('weeks/'+wk).update({status:'published',publishedAt:ts(),publishedBy:S.mail});
+  await queue({type:'final',wk})}
+ return{init,lookup,signIn,sendPinLink,verifyCode,confirmPin,signOut,onAuth,profile,touchLogin,load,adminExtras,saveRow,flush,setClass,submit,queue,writeMany,deleteWhere,getDoc,setDoc,delDoc,publish,ts,lower}
+})();
+function markSaved(st,e){const el=$('savest');if(!el)return;
+ if(st===null){el.textContent='Saving…';el.style.color='var(--amb)'}else if(st){el.textContent='✓ Saved '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});el.style.color='var(--ok)'}
+ else{el.textContent='Not saved · check connection';el.style.color='var(--red)';console.error(e)}}
+
+/* ---------- apply loaded data to UI state ---------- */
+const REMK=['rem','act','en','ec','fs'];
+function applyData(d){
+ G=d.g;N=d.n;HIST=d.hist.map(h=>({wk:h.wk,sc:h.sc,cl:h.cl,sn:h.sn,am:h.am,amc:h.amc,z:h.z,zc:h.zc}));CUR=d.cur?((d.wks.find(w=>w.id===d.cur)||{}).label||d.cur.slice(-3)):'';
+ W=Object.assign({id:d.cur},d.wks.find(w=>w.id===d.cur)||{});if(!d.cur)W={};S.wks=d.wks;WKS=d.last4.map(w=>[w.id,w.label||w.id.slice(-3),w.range||'']);
+ for(const k in E)delete E[k];for(const k in SUB)delete SUB[k];
+ [...G,...N].forEach(r=>{const e={};REMK.forEach(k=>{if(r[k])e[k]=r[k]});if(Object.keys(e).length)E[r.id]=e;
+  if(r.zc)ZFM[r.zc]=r.z;if(r.amc)AMS[r.amc]={n:r.am,z:r.z,zc:r.zc};if(r.amm)AMAIL[r.amc]=r.amm;if(r.zm)ZMAIL[r.zc]=r.zm});
+ d.subs.forEach(s=>{SUB[s.code]=s.at&&s.at.toDate?s.at.toDate().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'submitted'});
+ // a published week is locked for everyone except admin final status
+ if(W.status==='published')[...G,...N].forEach(r=>{SUB[r.amc]=SUB[r.amc]||'published'});
+}
+async function loadAll(){$('app').innerHTML=`<div class="loading"><div class="spin"></div>Loading ${esc(S.name)}'s data…</div>`;
+ try{applyData(await DB.load());if(S.role==='Admin'){const x=await DB.adminExtras();USERS=x.users;HB=x.hb;SCHED=x.sched;MAILQ=x.mailq}render()}
+ catch(e){console.error(e);$('app').innerHTML=`<div class="loading" style="color:var(--red)">Could not load data: ${esc(e.message||e)}<br><button class="btn" onclick="loadAll()">Retry</button> <button class="btn" onclick="DB.signOut()">Sign out</button></div>`}}
+/* ---------------- helpers ---------------- */
+const inScope=r=>S.role==='Admin'||(S.role==='ZFM'?r.zc===S.me:r.amc===S.me);
+const gVis=r=>S.role==='Admin'?(S.cls==='ALL'||(S.cls==='BC'?BC(r.cl):r.cl===S.cls)):BC(r.cl);
+const gScope=()=>G.filter(r=>inScope(r)&&BC(r.cl));
+const nScope=()=>N.filter(inScope);
+const locked=r=>!!(SUB[r.amc]||SUB[r.zc]);
+const ok=e=>!!(e&&e.rem&&e.rem.trim().length>=15&&e.act&&e.fs&&(!NEEDEMP(e.act)||(e.en&&e.en.trim()&&/^\d{6,8}$/.test(e.ec||''))));
+const filt=r=>(!S.z||r.z===S.z)&&(!S.a||r.am===S.a)&&(S.st==='all'||(S.st==='pend'?!ok(E[r.id]):ok(E[r.id])));
+const pct=(a,b)=>b?Math.round(a/b*100):100;
+
+/* ---------------- shell ---------------- */
+function tabs(){const gp=gScope().filter(r=>!ok(E[r.id])).length,np=nScope().filter(r=>!ok(E[r.id])).length;
+ const t=[['sum','Summary',0],['g','Google reviews',gp],['n','NPS <40',np],['rep','Repeat stores · 4 wks',0]];
+ if(S.role==='Admin'){t.push(['pub','Upload & Publish',0]);t.push(['mail','Mail Center',0])}return t}
+function render(){
+ if(!S.role)return renderLogin();
+ const sub=S.role==='Admin'?'Admin · Central Ops':S.role==='ZFM'?'ZFM · '+S.me:'Area Manager · '+S.me;
+ $('app').innerHTML=`<div class="top"><div class="logo" style="padding:4px 8px"><img src="${LOGO}" style="height:26px;display:block" alt="VMM"></div>
+ <div><h1>Google NPS Review · Action Tracker</h1><div class="s">Central Operations · weekly behaviour, cash till and NPS &lt;40 remarks</div></div><div class="sp"></div>
+ ${CUR?`<div class="chip">Week <b>${esc(CUR)}</b> · ${esc(W.range||'')}</div><div class="chip">Due <b>${esc(W.due||'—')}</b>${W.status==='published'?' · published':''}</div>`:'<div class="chip">No open week</div>'}
+ <div class="user"><div class="av">${esc(S.name[0])}</div><div><b>${esc(S.name)}</b><div style="font-size:11.5px;color:#B5C8E6">${sub}</div></div></div>
+ <span id="savest" class="chip" style="color:#B5C8E6">✓ Up to date</span><button class="chip" id="rf" style="cursor:pointer;color:#fff" title="Reload latest data">⟳</button><button class="chip" id="out" style="cursor:pointer;color:#fff">⏻ Sign out</button></div>
+ <div class="tabs">${tabs().map(t=>`<div class="${S.tab===t[0]?'on':''}" data-t="${t[0]}" style="cursor:pointer">${t[1]}${t[2]?`<span class="c">${t[2]}</span>`:''}</div>`).join('')}</div>
+ <div class="wrap" id="body"></div>`;
+ $('out').onclick=async()=>{try{await DB.flush()}catch(e){}DB.signOut()};$('rf').onclick=()=>loadAll();
+ document.querySelectorAll('[data-t]').forEach(d=>d.onclick=()=>go(d.dataset.t));
+ ({sum:tabSum,g:tabG,n:tabN,rep:tabRep,pub:tabPub,mail:tabMail})[S.tab]();
+ document.querySelectorAll('#body button').forEach(b=>{const t=b.textContent.trim();if(t.includes('Snap'))b.remove();else if(t==='⤓ Excel'&&!b.id&&!b.hasAttribute('data-xl'))b.onclick=exportScope});
+}
+function go(t){S.tab=t;S.st='all';render()}
+function fbar(list,extra){const zs=[...new Set(list.map(r=>r.z))].sort();const as=[...new Set(list.filter(r=>!S.z||r.z===S.z).map(r=>r.am))].sort();
+ return `<div class="fbar">${S.role==='Admin'?`<select class="sel2" id="fz"><option value="">All ZFMs (${zs.length})</option>${zs.map(z=>`<option ${S.z===z?'selected':''}>${esc(z)}</option>`).join('')}</select>`:''}
+ ${S.role!=='AM'?`<select class="sel2" id="fa"><option value="">All AMs (${as.length})</option>${as.map(a=>`<option ${S.a===a?'selected':''}>${esc(a)}</option>`).join('')}</select>`:''}${extra||''}</div>`}
+function bindF(){const z=$('fz'),a=$('fa'),c=$('fc');if(z)z.onchange=()=>{S.z=z.value;S.a='';render()};if(a)a.onchange=()=>{S.a=a.value;render()};if(c)c.onchange=()=>{S.cls=c.value;render()};
+ document.querySelectorAll('[data-r]').forEach(l=>l.onclick=()=>{S[l.dataset.r]=l.dataset.v;render()})}
+const rad=(lab,key,opts)=>`<div class="rad"><span>${lab}</span>${opts.map(o=>`<label class="${S[key]===o[0]?'on':''}" data-r="${key}" data-v="${o[0]}" style="cursor:pointer">${o[1]}</label>`).join('')}</div>`;
+const statusRad=()=>rad('Status','st',[['all','All'],['pend','Pending'],['done','Filled']]);
+
+/* ---------------- edit cells (shared by Google and NPS) ---------------- */
+function editCells(r){const e=E[r.id]||{},lk=locked(r),need=NEEDEMP(e.act),adm=S.role==='Admin';
+ const opt=(v)=>['',...ACT].map(a=>`<option ${v===a?'selected':''} value="${a}">${a||'Select…'}</option>`).join('');
+ return `<td><textarea class="fi" data-k="rem" ${lk?'disabled':''} placeholder="What was checked and done (min 15 chars)">${esc(e.rem||'')}</textarea></td>
+ <td><select class="fi" data-k="act" ${lk?'disabled':''}>${opt(e.act)}</select></td>
+ <td><input class="fi" data-k="en" ${lk||!need?'disabled':''} placeholder="${need?'Emp name':'n/a for No Action'}" value="${esc(e.en||'')}" style="margin-bottom:4px"><input class="fi" data-k="ec" ${lk||!need?'disabled':''} placeholder="${need?'Emp code':'n/a'}" value="${esc(e.ec||'')}"></td>
+ <td><select class="fi ${adm&&lk?'adm':''}" data-k="fs" ${lk&&!adm?'disabled':''} title="${adm?'Admin can change after submit':''}">${opt(e.fs)}</select></td>
+ <td class="c">${lk?'<span class="tg ok">Submitted</span>':ok(e)?'<span class="tg in">Filled</span>':e.rem||e.act?'<span class="tg am">Draft</span>':'<span class="tg gy">Pending</span>'}</td>`}
+function bindEdit(){document.querySelectorAll('tr[data-id] .fi').forEach(f=>f.oninput=f.onchange=()=>{const id=f.closest('tr').dataset.id;E[id]=E[id]||{};E[id][f.dataset.k]=f.value;DB.saveRow(id,{[f.dataset.k]:f.value});
+ if(f.dataset.k==='act'){if(!NEEDEMP(f.value)){E[id].en='';E[id].ec='';DB.saveRow(id,{en:'',ec:''})}if(!E[id].fs){E[id].fs=f.value;DB.saveRow(id,{fs:f.value})}const sx=document.querySelector('[data-scroll]'),sl=sx?sx.scrollLeft:0,stp=sx?sx.scrollTop:0;render();const sy=document.querySelector('[data-scroll]');if(sy){sy.scrollLeft=sl;sy.scrollTop=stp}return}
+ if(f.dataset.k==='fs'&&S.role==='Admin'&&f.classList.contains('adm'))toast('Final status changed by admin · saved with your name');
+ const st=f.closest('tr').lastElementChild;if(!st.querySelector('.ok'))st.innerHTML=ok(E[id])?'<span class="tg in">Filled</span>':'<span class="tg am">Draft</span>';refreshBar()})}
+const EDH=`<th class="ed">ZFM remarks</th><th class="ed">ZFM action classification</th><th class="ed">Emp name · emp code</th><th class="ed">Final issue status</th><th class="c">State</th>`;
+const EDC=`<col style="width:420px"><col style="width:170px"><col style="width:170px"><col style="width:170px"><col style="width:90px">`;
+
+/* ---------------- submit (bar on every tab + mail preview) ---------------- */
+function subState(){const cg=counts(gScope()),cn=counts(nScope());const me=SUB[S.me];return{cg,cn,me,can:!me&&W.status!=='published'&&(cg.t+cn.t)>0&&cg.p===0&&cn.p===0}}
+function subBar(){if(S.role==='Admin'||!W.id)return '';const x=subState();
+ return `<div class="sbar ${x.me?'done':''}" id="subbar" data-k="${[x.cg.f,x.cg.t,x.cn.f,x.cn.t,x.me,x.can].join('|')}"><b style="color:var(--blue-d)">Final submission</b>
+ <span class="ck"><span class="d ${x.cg.p?'':'y'}">${x.cg.p?'!':'✓'}</span>Google ${x.cg.f} / ${x.cg.t}</span>
+ <span class="ck"><span class="d ${x.cn.p?'':'y'}">${x.cn.p?'!':'✓'}</span>NPS ${x.cn.f} / ${x.cn.t}</span>
+ <span style="color:var(--mut);font-size:12px">${x.me?'Submitted '+x.me+' · Excel mailed to AM and ZFM':x.can?'All rows filled · ready to submit':'Fill every row in both tabs to unlock submit'}</span><div class="sp"></div>
+ ${x.me?'<span class="tg ok">✓ Submitted</span>':`<button class="btn pk" data-sub ${x.can?'':'disabled'}>✓ Submit Google and NPS</button>`}</div>`}
+function bindSub(){document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{if(!b.disabled)mailPreview()})}
+function refreshBar(){const b=$('subbar');if(!b)return;const x=subState(),k=[x.cg.f,x.cg.t,x.cn.f,x.cn.t,x.me,x.can].join('|');if(b.dataset.k===k)return;b.outerHTML=subBar();bindSub()}
+function mailPreview(){const g=gScope(),n=nScope();const r0=g[0]||n[0];
+ const to=S.role==='AM'?[r0.amm,r0.zm]:[r0.zm,...new Set([...g,...n].map(r=>r.amm))];
+ const c=counts([...g,...n]);const fn=`Google_NPS_Review_${CUR}_${S.name.replace(/\s+/g,'_')}.xlsx`;
+ const m=document.createElement('div');m.className='mdl';m.innerHTML=`<div class="bx"><div class="hd">Submit and send mail<div class="sp"></div><button class="btn sm" data-x>✕</button></div>
+ <div class="mt"><div><b>To</b>${to.filter(Boolean).map(esc).join('; ')}</div><div><b>CC</b>Central Ops (Shubhendu Sinha; Aishveriya Arora)</div>
+ <div><b>Subject</b>Google NPS Review · ${CUR} · ${esc(S.name)} · submitted</div>
+ <div><b>Attach</b><span class="att">📗 ${esc(fn)} · Calibri 11 · 2 sheets: Google reviews (${g.length}), NPS &lt;40 (${n.length})</span></div></div>
+ <div style="padding:0 18px 6px"><table><thead><tr><th>Section</th><th class="r">Rows</th><th class="r">No Action</th><th class="r">PIP and Samvriddhi</th><th class="r">Separation</th></tr></thead><tbody>
+ ${[['Google reviews',g],['NPS <40',n]].map(([t,l])=>{const k=counts(l);return `<tr><td>${t}</td><td class="r">${k.t}</td><td class="r">${k.na}</td><td class="r">${k.pip}</td><td class="r">${k.sep}</td></tr>`}).join('')}
+ <tr class="tot"><td>Total</td><td class="r">${c.t}</td><td class="r">${c.na}</td><td class="r">${c.pip}</td><td class="r">${c.sep}</td></tr></tbody></table></div>
+ <div class="note" style="margin:10px 18px">After submit your rows lock. Only Central Ops can change the final issue status.</div>
+ <div class="ft"><button class="btn" data-x>Cancel</button><button class="btn pk" id="sendNow">✓ Submit and send mail</button></div></div>`;
+ document.body.appendChild(m);m.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>m.remove());
+ $('sendNow').onclick=async()=>{const b=$('sendNow');b.disabled=true;b.textContent='Submitting…';
+  try{await DB.submit({wk:W.id,code:S.me,role:S.role,name:S.name,zc:S.role==='AM'?((AMS[S.me]||{}).zc||''):S.me,mail:S.mail,g:g.length,n:n.length});SUB[S.me]=nowStr();m.remove();render();toast('Submitted · mail with Excel goes to '+to.filter(Boolean).length+' recipients within 5 min',4000)}
+  catch(e){b.disabled=false;b.textContent='✓ Submit and send mail';toast('Could not submit: '+(e.code||e.message),5000)}}}
+
+/* ---------------- admin poor review summary (same layout as the Excel summary sheet) ---------------- */
+function poorSummary(){const RT=W.rt||{},good=(RT[3]||0)+(RT[4]||0)+(RT[5]||0),poor=(RT[1]||0)+(RT[2]||0),tot=W.csv||0;
+ const zs=[...new Set(G.map(r=>r.z))].sort();
+ const fs=(l,a)=>l.filter(r=>ok(E[r.id])&&E[r.id].fs===a).length;
+ let T={p:0,bc:0,b:0,c:0,gp:0,gs:0,n:0,na:0,np:0,ns:0};
+ const zr=zs.map(z=>{const gl=G.filter(r=>r.z===z),bc=gl.filter(r=>BC(r.cl)),nl=N.filter(r=>r.z===z);
+  const v={p:gl.length,bc:bc.length,b:bc.filter(r=>r.cl==='Behaviour').length,c:bc.filter(r=>r.cl==='Cash Till delays').length,gp:fs(bc,'PIP & Samvriddhi Loss'),gs:fs(bc,'Separation'),n:nl.length,na:nl.filter(r=>ok(E[r.id])).length,np:fs(nl,'PIP & Samvriddhi Loss'),ns:fs(nl,'Separation')};
+  Object.keys(T).forEach(k=>T[k]+=v[k]);return [z,v]}).sort((a,b)=>b[1].p-a[1].p);
+ const row=(z,v,c='')=>`<tr class="${c}"><td>${c?'<b>Grand total</b>':`<b>${esc(z)}</b>`}</td><td class="r bl">${v.p}</td><td class="r">${v.bc}</td><td class="r bl">${v.b}</td><td class="r">${v.c}</td><td class="r">${v.gp}</td><td class="r">${v.gs}</td><td class="r bl">${v.n}</td><td class="r">${v.na}</td><td class="r">${v.np}</td><td class="r">${v.ns}</td></tr>`;
+ return `<div class="ps"><div style="display:flex;flex-direction:column;gap:14px">
+ <div class="card"><div class="ch"><h2>Google review count · ${CUR}</h2><span class="m">${esc(W.range||'')}</span></div><table><thead><tr><th>Rating</th><th class="r">Reviews</th><th class="r">Share</th></tr></thead><tbody>
+ <tr><td>Good ratings (3★ to 5★)</td><td class="r">${good.toLocaleString('en-IN')}</td><td class="r">${pct(good,tot)}%</td></tr>
+ <tr><td>Poor ratings (1★ and 2★)</td><td class="r" style="color:var(--red);font-weight:700">${poor}</td><td class="r">${pct(poor,tot)}%</td></tr>
+ <tr class="tot"><td>Total reviews</td><td class="r">${tot.toLocaleString('en-IN')}</td><td class="r">100%</td></tr></tbody></table></div>
+ <div class="card"><div class="ch"><h2>Issues raised by customer</h2><span class="m">1★ and 2★</span></div><table><thead><tr><th>Class</th><th class="r">Review count</th><th class="r">No. of stores</th></tr></thead><tbody>
+ ${ALLCL.map(c=>{const l=G.filter(r=>r.cl===c);return `<tr><td>${BC(c)?`<b>${c}</b>`:c}</td><td class="r">${l.length}</td><td class="r">${new Set(l.map(r=>r.sc)).size}</td></tr>`}).join('')}
+ <tr class="tot"><td>Grand total</td><td class="r">${G.length}</td><td class="r">${new Set(G.map(r=>r.sc)).size}</td></tr></tbody></table></div></div>
+ <div class="card"><div class="ch"><h2>Poor review summary · ZFM-wise</h2><span class="m">action counts from final issue status · sorted by poor review count</span><div class="sp"></div><button class="btn sm">📷 Snap</button><button class="btn sm">⤓ Excel</button></div>
+ <table><thead><tr><th></th><th class="g" colspan="6">Google review</th><th class="g npsg" colspan="4">NPS</th></tr>
+ <tr><th>ZFM</th><th class="r bl">Poor review count</th><th class="r">Behaviour / cash till</th><th class="r bl">Behaviour</th><th class="r">Cash till delays</th><th class="r">PIP and Samvriddhi loss</th><th class="r">Separation</th><th class="r bl">NPS count (&lt;40)</th><th class="r">Actions taken on low scoring stores</th><th class="r">PIP and Samvriddhi loss</th><th class="r">Separation</th></tr></thead>
+ <tbody>${zr.map(([z,v])=>row(z,v)).join('')}${row('',T,'tot')}</tbody></table></div></div>`}
+
+/* ---------------- summary ---------------- */
+function counts(list){const f=list.filter(r=>ok(E[r.id])).length,c=a=>list.filter(r=>ok(E[r.id])&&E[r.id].fs===a).length;return{t:list.length,f,p:list.length-f,na:c('No Action'),pip:c('PIP & Samvriddhi Loss'),sep:c('Separation')}}
+function tabSum(){
+ const g=gScope(),n=nScope(),cg=counts(g),cn=counts(n);
+ const mySub=S.role==='AM'?SUB[S.me]:S.role==='ZFM'?SUB[S.me]:null;
+ const gDone=cg.p===0,nDone=cn.p===0,canSub=gDone&&nDone&&!mySub;
+ const sec=(k,col,title,sub,c)=>`<div class="sec2" data-go="${k}" style="--k:${col}"><div class="h">${title}<span class="go">open tab ›</span></div><div style="font-size:12px;color:var(--mut)">${sub}</div>
+  <div class="nums"><div>Total<b>${c.t}</b></div><div>Filled<b style="color:var(--ok)">${c.f}</b></div><div>Pending<b style="color:${c.p?'var(--red)':'var(--ok)'}">${c.p}</b></div><div>PIP · Sep<b>${c.pip} · ${c.sep}</b></div></div>
+  <div class="bar2"><i style="width:${pct(c.f,c.t)}%"></i></div><div style="font-size:11.5px;color:var(--mut);margin-top:5px">${pct(c.f,c.t)}% filled</div></div>`;
+ const subBox=S.role==='Admin'?`<div class="subbox"><div class="h">Admin actions</div>
+  <div class="ck"><span class="d ${CUR?'y':''}">${CUR?'✓':'!'}</span>${CUR?`Week ${esc(CUR)} open · ${W.unmapped||0} unmapped stores`:'No week open yet · use Upload & Publish'}</div>
+  <div class="ck"><span class="d ${Object.keys(SUB).length?'y':''}">✓</span>${Object.keys(SUB).length} of ${Object.keys(AMS).length} AMs submitted</div>
+  <div style="display:flex;gap:8px"><button class="btn" id="aRem">✉ Remind pending</button><button class="btn" id="aXl">⤓ Excel · Calibri 11</button></div><button class="btn pk" id="aPub" ${W.status==='published'?'disabled':''}>${W.status==='published'?'✓ Published':'✓ Publish final report'}</button></div>`
+ :`<div class="subbox"><div class="h">Final submission</div>
+  <div class="ck"><span class="d ${gDone?'y':''}">${gDone?'✓':'!'}</span>Google reviews · ${cg.f} of ${cg.t} filled${cg.t?'':' · none this week'}</div>
+  <div class="ck"><span class="d ${nDone?'y':''}">${nDone?'✓':'!'}</span>NPS &lt;40 · ${cn.f} of ${cn.t} filled${cn.t?'':' · none this week'}</div>
+  ${mySub?`<button class="btn" disabled>✓ Submitted · ${mySub}</button>`:`<button class="btn pk" data-sub ${canSub?'':'disabled'}>✓ Submit Google and NPS</button>`}
+  <div style="font-size:11.5px;color:var(--mut);margin-top:6px">${mySub?'Locked. Excel copy mailed to AM and ZFM.':canSub?'Locks all rows and mails the Excel to AM and ZFM.':'Unlocks when every row in both tabs is filled.'}</div></div>`;
+ /* breakdown table */
+ let key,lab;if(S.role==='Admin'){key='z';lab='ZFM'}else if(S.role==='ZFM'){key='am';lab='Area Manager'}else{key='sc';lab='Store'}
+ const keys=[...new Set([...g,...n].map(r=>r[key]))].sort();
+ const st=list=>{const am=[...new Set(list.map(r=>r.amc))];const s=am.filter(a=>SUB[a]).length;return S.role==='Admin'?`<span class="tg ${s===am.length?'ok':s?'am':'gy'}">${s} / ${am.length} AMs</span>`:''};
+ const row=(nm,gl,nl,cls='')=>{const a=counts(gl),b=counts(nl),all=[...gl,...nl],sub=all.length&&all.every(locked);
+  return `<tr class="${cls}"><td>${nm}</td><td class="r bl">${a.t}</td><td class="r">${a.f}</td><td class="r" style="color:${a.p?'var(--red)':''}">${a.p}</td>
+  <td class="r bl">${b.t}</td><td class="r">${b.f}</td><td class="r" style="color:${b.p?'var(--red)':''}">${b.p}</td>
+  <td class="r bl">${a.na+b.na}</td><td class="r">${a.pip+b.pip}</td><td class="r">${a.sep+b.sep}</td>
+  <td>${cls?'':S.role==='Admin'?st(all):sub?'<span class="tg ok">Submitted</span>':(a.p+b.p)?'<span class="tg rd">Pending</span>':'<span class="tg in">Ready to submit</span>'}</td></tr>`};
+ const body=keys.map(k=>{const gl=g.filter(r=>r[key]===k),nl=n.filter(r=>r[key]===k);const nm=key==='sc'?`<b>${esc(k)}</b> · ${esc((gl[0]||nl[0]).sn)}`:`<b>${esc(k)}</b>`;return row(nm,gl,nl)}).join('')+row('<b>Total</b>',g,n,'tot');
+ $('body').innerHTML=`<div class="secs">${sec('g','var(--pink)','Google reviews','Behaviour and cash till delays · '+CUR+' · 1★ and 2★',cg)}${sec('n','var(--amb)','NPS <40 stores',esc((W.mtd||'MTD')+' · '+(W.npsFile?'from NPS upload':'no NPS file this week')),cn)}${subBox}</div>
+ ${S.role==='Admin'?poorSummary():''}<div class="card"><div class="ch"><h2>${lab}-wise ${S.role==='Admin'?'submission ':''}status · ${CUR}</h2><span class="m">Google reviews and NPS &lt;40 together · action counts use final issue status</span><div class="sp"></div><button class="btn sm">📷 Snap</button><button class="btn sm">⤓ Excel</button></div>
+ <table><thead><tr><th></th><th class="g" colspan="3">Google reviews</th><th class="g" colspan="3">NPS &lt;40</th><th class="g" colspan="3">Final issue status</th><th></th></tr>
+ <tr><th>${lab}</th><th class="r bl">Total</th><th class="r">Filled</th><th class="r">Pending</th><th class="r bl">Stores</th><th class="r">Filled</th><th class="r">Pending</th><th class="r bl">No Action</th><th class="r">PIP and Samvriddhi</th><th class="r">Separation</th><th>Status</th></tr></thead>
+ <tbody>${body}</tbody></table></div>
+ <div class="foot">VMM · Central Operations · Google NPS Review ${APP_VER} · Designed and developed by Shubhendu</div>`;
+ document.querySelectorAll('[data-go]').forEach(d=>d.onclick=()=>go(d.dataset.go));
+ bindSub();
+ if($('aRem'))$('aRem').onclick=()=>queueReminder();if($('aXl'))$('aXl').onclick=()=>exportWeek();if($('aPub'))$('aPub').onclick=()=>doPublish();
+}
+
+/* ---------------- Google tab ---------------- */
+function tabG(){const base=G.filter(r=>inScope(r)&&gVis(r));const L=base.filter(filt);const X=S.gx;
+ const clsSel=S.role==='Admin'?`<select class="sel2" id="fc"><option value="BC" ${S.cls==='BC'?'selected':''}>Behaviour + cash till</option><option value="ALL" ${S.cls==='ALL'?'selected':''}>All classifications</option>${ALLCL.map(c=>`<option ${S.cls===c?'selected':''}>${c}</option>`).join('')}</select>`:'';
+ const tb=`<button class="gtg" id="gx" title="${X?'Collapse':'Expand'} review update time to address 1">${X?'−':'+'}</button>`;
+ const grpCols=X?'<col style="width:105px"><col style="width:105px"><col style="width:60px"><col style="width:160px"><col style="width:150px">':'<col style="width:38px">';
+ const grpHead=X?`<th class="gb">Review update time</th><th class="gb">Review submit time</th><th class="gb c">Rating</th><th class="gb">Address</th><th class="gb">Address 1</th>`:`<th class="gb c gcol">${tb}</th>`;
+ const grpCells=r=>X?`<td class="gb" style="font-size:12px">${fmtD(r.ut)}</td><td class="gb" style="font-size:12px">${fmtD(r.st)}</td><td class="gb c star">${r.rt}</td><td class="gb" style="font-size:12px">${esc(r.ad)}</td><td class="gb" style="font-size:12px">${esc(r.ad1)}</td>`:`<td class="gb gcol"></td>`;
+ const minW=X?2540:1950;
+ $('body').innerHTML=fbar(G.filter(inScope),clsSel+statusRad()+`<div class="sp"></div><button class="btn" data-go="sum">‹ Summary</button><button class="btn">⤓ Excel</button>`)
+ +subBar()
+ +`<div class="card"><div class="ch"><h2>Google reviews · ${CUR}</h2><span class="m">${L.length} reviews · ${S.role==='Admin'?'admin sees every classification':'behaviour and cash till delays only'} · saves as you type</span></div>
+ <div data-scroll style="max-height:62vh;overflow:auto"><table class="gx" style="min-width:${minW}px"><colgroup><col style="width:70px"><col style="width:150px"><col style="width:120px"><col style="width:120px"><col style="width:90px"><col style="width:120px"><col style="width:330px"><col style="width:150px">${grpCols}${EDC}</colgroup>
+ <thead><tr class="rh1"><th class="stk1 g" colspan="2" style="left:0">Store</th><th class="g" colspan="3">Location and hierarchy</th><th class="g" colspan="3">Review</th><th class="g gbh" colspan="${X?5:1}">${X?`${tb} Details`:''}</th><th class="g ed" colspan="5">Remarks</th></tr>
+ <tr class="rh2"><th class="stk1">St code</th><th class="stk2">St name</th><th>Locality</th><th>Region (AM)</th><th>ZFM</th><th>Author name</th><th>Text</th><th>Class</th>${grpHead}${EDH}</tr></thead><tbody>
+ ${L.length?L.map(r=>`<tr data-id="${r.id}"><td class="stk1"><b>${esc(r.sc)}</b></td><td class="stk2">${esc(r.sn)}</td><td>${esc(r.loc)}</td><td>${esc(r.am)}</td><td>${esc(r.z)}</td><td>${esc(r.au)}</td>
+  <td class="rv">${esc(r.tx.length>260?r.tx.slice(0,260)+'…':r.tx)}</td>
+  <td>${S.role==='Admin'?`<select class="fi" data-cl="${r.id}" title="Admin can re-classify">${ALLCL.map(c=>`<option ${r.cl===c?'selected':''}>${c}</option>`).join('')}</select>`:`<span class="tg ${r.cl==='Behaviour'?'rd':'am'}" style="white-space:normal">${esc(r.cl)}</span>`}</td>
+  ${grpCells(r)}${editCells(r)}</tr>`).join(''):`<tr><td colspan="18" class="empty">No reviews match this filter</td></tr>`}
+ </tbody></table></div><div class="lg"><span><b>+</b> expands review update time to address 1, like an Excel group</span><span>Emp name and code are required for PIP and Samvriddhi Loss and for Separation</span><span>Final issue status: after submit only admins can change it</span></div></div>`;
+ bindF();bindEdit();bindSub();document.querySelectorAll('[data-go]').forEach(d=>d.onclick=()=>go(d.dataset.go));
+ $('gx').onclick=()=>{S.gx=!S.gx;render()};
+ document.querySelectorAll('[data-cl]').forEach(x=>x.onchange=()=>{const r=G.find(g=>g.id===x.dataset.cl);r.cl=x.value;toast(BC(r.cl)?'Re-classified · now visible to AM and ZFM':'Re-classified · hidden from AM and ZFM');render()})}
+
+/* ---------------- NPS tab ---------------- */
+function tabN(){const L=N.filter(r=>inScope(r)&&filt(r));
+ const short=['Bad quality','Basket N/A','Clothes in trial','Crowded trial','Poor staff behaviour','Product N/A','Store not clean','Very slow billing'];
+ $('body').innerHTML=fbar(N.filter(inScope),statusRad()+`<div class="sp"></div><button class="btn" data-go="sum">‹ Summary</button><button class="btn">⤓ Excel</button>`)
+ +subBar()+`<div class="note">NPS &lt;40 stores from ${esc(W.npsFile||'the NPS file')} uploaded by Central Ops.</div>
+ <div class="card"><div class="ch"><h2>NPS &lt;40 stores · ${esc(W.mtd||'MTD')} MTD</h2><span class="m">${L.length} stores · red cells = staff behaviour or slow billing responses</span></div>
+ <div data-scroll style="max-height:62vh;overflow:auto"><table class="nx"><colgroup><col style="width:90px"><col style="width:120px"><col style="width:70px"><col style="width:150px"><col style="width:70px">${short.map(()=>'<col style="width:78px">').join('')}<col style="width:75px">${EDC}</colgroup>
+ <thead><tr><th>ZFM</th><th>Region (AM)</th><th class="stk1">Site code</th><th>Site name</th><th class="r">${esc(W.mtd||'MTD')} MTD</th>${short.map(s=>`<th class="r" style="white-space:normal;line-height:1.2">${s}</th>`).join('')}<th class="r" style="white-space:normal;line-height:1.2">Total responses</th>${EDH}</tr></thead><tbody>
+ ${L.length?L.map(r=>`<tr data-id="${r.id}"><td>${esc(r.z)}</td><td>${esc(r.am)}</td><td class="stk1"><b>${esc(r.sc)}</b></td><td>${esc(r.sn)}</td><td class="r"><span class="tg ${r.nps<25?'rd':'am'}">${r.nps}</span></td>
+  ${r.rs.map((v,i)=>`<td class="r ${(i===4||i===7)&&v?'hot':''}">${v||'·'}</td>`).join('')}<td class="r"><b>${r.tot}</b></td>${editCells(r)}</tr>`).join(''):`<tr><td colspan="19" class="empty">No stores match this filter</td></tr>`}
+ </tbody></table></div></div>`;
+ bindF();bindEdit();bindSub();document.querySelectorAll('[data-go]').forEach(d=>d.onclick=()=>go(d.dataset.go))}
+
+/* ---------------- repeat stores ---------------- */
+function tabRep(){const H=HIST.filter(h=>inScope(h)&&BC(h.cl));
+ const meta={};H.forEach(r=>meta[r.sc]=r);G.forEach(r=>meta[r.sc]=r);
+ const by={};H.forEach(h=>{const m=meta[h.sc];if(!m)return;if(S.z&&m.z!==S.z)return;if(S.a&&m.am!==S.a)return;
+  by[h.sc]=by[h.sc]||{m,b:{},c:{}};const o=h.cl==='Behaviour'?by[h.sc].b:by[h.sc].c;o[h.wk]=(o[h.wk]||0)+1});
+ let L=Object.values(by).map(x=>({...x,tb:Object.values(x.b).reduce((a,b)=>a+b,0),tc:Object.values(x.c).reduce((a,b)=>a+b,0)}));
+ L.forEach(x=>{x.t=x.tb+x.tc;x.wk=new Set([...Object.keys(x.b),...Object.keys(x.c)]).size});
+ if(S.rep==='2')L=L.filter(x=>x.wk>=2);
+ const grp={};L.forEach(x=>{const g=x.m.z+'|'+x.m.am;(grp[g]=grp[g]||[]).push(x)});
+ const cell=v=>`<td class="c ${!v?'w0':v>1?'w2':'w1'}">${v||'·'}</td>`;
+ let body='',lastZ='';
+ Object.keys(grp).sort().forEach(g=>{const [z,am]=g.split('|');const st=grp[g].sort((p,q)=>q.t-p.t);
+  if(S.role!=='AM'&&z!==lastZ){lastZ=z;body+=`<tr class="zrow"><td colspan="13">ZFM · ${esc(z)}</td></tr>`}
+  const sum=k=>w=>st.reduce((a,x)=>a+(x[k][w]||0),0);
+  body+=`<tr class="arow"><td colspan="2">${esc(am)} <span style="font-weight:500;color:var(--mut)">· ${st.length} store${st.length>1?'s':''}</span></td>${WKS.map(w=>`<td class="c">${sum('b')(w[0])||'·'}</td>`).join('')}${WKS.map(w=>`<td class="c">${sum('c')(w[0])||'·'}</td>`).join('')}<td class="c">${st.reduce((a,x)=>a+x.t,0)}</td><td></td><td></td></tr>`;
+  st.forEach(x=>{body+=`<tr><td style="padding-left:22px"><b>${esc(x.m.sc)}</b></td><td>${esc(x.m.sn)}</td>${WKS.map(w=>cell(x.b[w[0]])).join('')}${WKS.map(w=>cell(x.c[w[0]])).join('')}<td class="c"><b>${x.t}</b></td><td class="c">${x.wk} / 4</td><td>${x.wk>=3?'<span class="tg rd">Chronic</span>':x.wk>=2?'<span class="tg am">Repeat</span>':'<span class="tg gy">Once</span>'}</td></tr>`})});
+ $('body').innerHTML=fbar(HIST.filter(inScope),rad('Show','rep',[['2','Repeat stores (2+ wks)'],['1','All stores with a case']])+'<div class="sp"></div><button class="btn">📷 Snap</button><button class="btn">⤓ Excel</button>')
+ +`<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="kpi"><div class="l">Stores shown</div><div class="v num">${L.length}</div><div class="d">${S.rep==='2'?'cases in 2 or more of last 4 weeks':'any case in last 4 weeks'}</div></div>
+ <div class="kpi" style="--k:var(--red)"><div class="l">Chronic stores</div><div class="v num" style="color:var(--red)">${L.filter(x=>x.wk>=3).length}</div><div class="d">cases in 3 or 4 of last 4 weeks</div></div>
+ <div class="kpi" style="--k:var(--pink)"><div class="l">Behaviour cases · 4 wks</div><div class="v num">${L.reduce((a,x)=>a+x.tb,0)}</div><div class="d">${esc(WKS.length?WKS[0][1]+' to '+WKS[WKS.length-1][1]:'')}</div></div>
+ <div class="kpi" style="--k:var(--amb)"><div class="l">Cash till cases · 4 wks</div><div class="v num">${L.reduce((a,x)=>a+x.tc,0)}</div><div class="d">${esc(WKS.length?WKS[0][1]+' to '+WKS[WKS.length-1][1]:'')}</div></div></div>
+ <div class="card"><div class="ch"><h2>Repeat stores · behaviour and cash till · last 4 weeks</h2><span class="m">${S.role==='AM'?'your stores':'AM-wise, stores ranked by total cases'} · history comes from the backend</span></div>
+ <div data-scroll style="max-height:64vh;overflow:auto"><table><thead style="position:sticky;top:0;z-index:2"><tr><th colspan="2"></th><th class="g" colspan="4">Behaviour</th><th class="g" colspan="4">Cash till delays</th><th class="g" colspan="3">Result</th></tr>
+ <tr><th>St code</th><th>Store</th>${WKS.map(w=>`<th class="c">${esc(w[1])}<div style="font-weight:500;font-size:10.5px">${esc(w[2])}</div></th>`).join('')}${WKS.map(w=>`<th class="c">${esc(w[1])}<div style="font-weight:500;font-size:10.5px">${esc(w[2])}</div></th>`).join('')}<th class="c">Total</th><th class="c">Weeks hit</th><th>Flag</th></tr></thead>
+ <tbody>${body||'<tr><td colspan="13" class="empty">No repeat stores in the last 4 weeks</td></tr>'}</tbody></table></div>
+ <div class="lg"><span><span class="tg am">1</span> case in the week</span><span><span class="tg rd">2+</span> cases in the week</span><span>${WKS.length<4?'History builds up as weekly batches are added ('+WKS.length+' of 4 weeks so far)':'Last 4 weekly batches'}</span></div></div>`;
+ bindF()}
+
+/* ---------------- login (live) ---------------- */
+function renderLogin(){
+ const hero=`<div class="rr-hero"><div class="lg"><img src="${LOGO}" alt="VMM"></div>
+ <div class="k">VISHAL MEGA MART · CENTRAL OPERATIONS</div><h1>Google NPS Review<br><em>Every action recorded.</em></h1>
+ <p>Behaviour and cash till Google reviews plus NPS &lt;40 stores land here every week. AMs and ZFMs record the action, submit once, and repeat stores are tracked over 4 weeks.</p></div>`;
+ const top=(t,sb)=>`<div class="lgc"><img src="${LOGO}" alt="VMM"></div><div class="kk">CENTRAL OPERATIONS · ACTION TRACKER</div><h2>${t}</h2><div class="sb">${sb}</div>`;
+ const sig=`<div class="sig">Designed and developed by <b style="color:var(--blue-d)">Shubhendu</b> · ${APP_VER}</div>`;
+ const back=`<a class="lk" data-ls="login">‹ Back to sign in</a>`;
+ let card='';
+ if(S.ls==='login')card=`<form class="rr-card" id="lf" autocomplete="on">${top('Google NPS Review','Sign in with your employee code or company mail ID')}
+  <label for="le">Employee code or company mail ID</label><input id="le" autocomplete="username" placeholder="6025872 or name@vishalretail.co.in" value="${esc(S.lid||'')}">
+  <label for="lp">6-digit PIN</label><input id="lp" class="pin" type="password" autocomplete="current-password" maxlength="6" inputmode="numeric" placeholder="••••••">
+  <div class="err" id="lerr"></div><button class="lbtn" type="submit" id="lbtn">Sign in</button>
+  <div class="lks"><a class="lk" data-ls="first">First time? Set your PIN</a><a class="lk" data-ls="first" data-fg="1">Forgot PIN?</a></div>${sig}</form>`;
+ else if(S.ls==='first')card=`<form class="rr-card" id="ff" autocomplete="off">${top(S.fg?'Reset your PIN':'Set up your PIN','We\'ll send a secure link to your company mail ID from the store master')}
+  <label for="fe">Employee code or company mail ID</label><input id="fe" placeholder="6025872 or name@vishalretail.co.in" value="${esc(S.lid||'')}">
+  ${S.fmail?`<div class="idc"><div class="av2">✉</div><div>Link goes to <b>${esc(mask(S.fmail))}</b><div>From VMM Google NPS Review · valid for 1 hour</div></div></div>`:''}
+  <div class="err" id="ferr"></div><button class="lbtn" type="submit" id="fbtn">${S.fmail?'Email me the PIN link':'Find me'}</button>${back}${sig}</form>`;
+ else if(S.ls==='sent')card=`<div class="rr-card">${top('Check your mail','')}
+  <div class="okc"><div class="ic">✉</div><div>A PIN setup link was sent to<br><b>${esc(mask(S.fmail))}</b><div style="margin-top:6px;color:var(--mut);font-size:12.5px">Open it on this phone or laptop · valid for 1 hour · check Junk if you don't see it in 5 minutes</div></div></div>
+  <a class="lk" data-ls="first">Didn't get it? Send again</a>${back}${sig}</div>`;
+ else if(S.ls==='setpin')card=`<form class="rr-card" id="sf" autocomplete="off">${top('Set your 6-digit PIN','For '+esc(mask(S.rmail))+' · choose a PIN only you know')}
+  <label for="p1">New PIN</label><input id="p1" class="pin" type="password" autocomplete="new-password" maxlength="6" inputmode="numeric" placeholder="••••••">
+  <label for="p2">Confirm PIN</label><input id="p2" class="pin" type="password" autocomplete="new-password" maxlength="6" inputmode="numeric" placeholder="••••••">
+  <ul class="rules"><li>Exactly 6 digits</li><li>Not all the same digit, not 123456 or 654321</li><li>Not part of your employee code</li></ul>
+  <div class="err" id="serr"></div><button class="lbtn" type="submit" id="sbtn">Save PIN and sign in</button>${sig}</form>`;
+ else if(S.ls==='badlink')card=`<div class="rr-card">${top('Link expired','This PIN link was already used or is older than 1 hour.')}<a class="lk" data-ls="first">Send a new link</a>${back}${sig}</div>`;
+ else if(S.ls==='denied')card=`<div class="rr-card">${top('No access','Your mail ID is not in the store master for this portal. Contact Central Ops.')}<a class="lk" id="so">Sign out</a>${sig}</div>`;
+ $('app').innerHTML=`<div class="rr-login">${hero}${card}</div>`;
+ const busy=(b,on,t)=>{if(!b)return;b.disabled=on;if(t)b.textContent=t};
+ document.querySelectorAll('[data-ls]').forEach(a=>a.onclick=()=>{S.ls=a.dataset.ls;if(a.dataset.ls==='first'){S.fg=!!a.dataset.fg;S.fmail=''}const le=$('le');if(le)S.lid=le.value;render()});
+ if($('so'))$('so').onclick=()=>DB.signOut();
+ if($('lf'))$('lf').onsubmit=async e=>{e.preventDefault();const id=$('le').value,p=$('lp').value,er=$('lerr');er.textContent='';
+  if(!id.trim()||!p)return er.textContent='Enter your employee code or mail ID and PIN.';
+  if(!/^\d{6}$/.test(p))return er.textContent='PIN is 6 digits.';
+  busy($('lbtn'),true,'Signing in…');
+  try{const mail=await DB.lookup(id);if(!mail){busy($('lbtn'),false,'Sign in');return er.textContent='Not found in the store master. Check the code or mail ID.'}
+   S.lid=id;await DB.signIn(mail,p)}
+  catch(x){busy($('lbtn'),false,'Sign in');er.textContent=/wrong-password|invalid-credential|invalid-login/.test(x.code||'')?'Wrong PIN. Try again, or use Forgot PIN.':/user-not-found/.test(x.code||'')?'PIN not set yet. Use "First time? Set your PIN".':/too-many-requests/.test(x.code||'')?'Too many tries. Wait a few minutes or use Forgot PIN.':'Could not sign in: '+(x.code||x.message)}};
+ if($('ff'))$('ff').onsubmit=async e=>{e.preventDefault();const id=$('fe').value,er=$('ferr');er.textContent='';S.lid=id;
+  busy($('fbtn'),true,'Please wait…');
+  try{if(!S.fmail){const mail=await DB.lookup(id);if(!mail){busy($('fbtn'),false,'Find me');return er.textContent='Not found in the store master. Check the code or mail ID.'}S.fmail=mail;return render()}
+   await DB.sendPinLink(S.fmail);S.ls='sent';render()}
+  catch(x){busy($('fbtn'),false,S.fmail?'Email me the PIN link':'Find me');er.textContent='Could not send: '+(x.code||x.message)}};
+ if($('sf'))$('sf').onsubmit=async e=>{e.preventDefault();const a=$('p1').value,b=$('p2').value,er=$('serr');er.textContent='';
+  if(!/^\d{6}$/.test(a))return er.textContent='PIN must be exactly 6 digits.';
+  if(/^(\d)\1{5}$/.test(a)||a==='123456'||a==='654321')return er.textContent='Too easy to guess. Pick another PIN.';
+  const code=String(S.rcode||'');if(code&&(code.includes(a)||a.includes(code.slice(-4))))return er.textContent='Don\'t use your employee code in the PIN.';
+  if(a!==b)return er.textContent='PINs don\'t match.';
+  busy($('sbtn'),true,'Saving…');
+  try{await DB.confirmPin(S.oob,a);history.replaceState(null,'',location.pathname);S.ls='login';await DB.signIn(S.rmail,a);toast('PIN saved · you are signed in')}
+  catch(x){busy($('sbtn'),false,'Save PIN and sign in');er.textContent=/expired|invalid-action/.test(x.code||'')?'This link has expired. Send a new one.':'Could not save: '+(x.code||x.message)}};
+}
+async function handleActionLink(){const q=new URLSearchParams(location.search);
+ if(q.get('mode')!=='resetPassword'||!q.get('oobCode'))return false;
+ S.oob=q.get('oobCode');
+ try{S.rmail=await DB.verifyCode(S.oob);const pr=await DB.profile(S.rmail).catch(()=>null);S.rcode=pr&&pr.code||'';S.ls='setpin'}
+ catch(e){S.ls='badlink';history.replaceState(null,'',location.pathname)}
+ return true}
+async function onSignedIn(user){
+ const pr=await DB.profile(user.email).catch(e=>{console.error(e);return null});
+ if(!pr||!pr.role){S.role=null;S.ls='denied';return renderLogin()}
+ Object.assign(S,{role:pr.role,me:pr.code,name:pr.name,mail:DB.lower(user.email),tab:'sum',z:'',a:'',cls:'BC',st:'all'});
+ DB.touchLogin(user.email);loadAll()}
+/* =====================================================================================
+   Excel export (Calibri 11) · shared by AM / ZFM / Admin
+   ===================================================================================== */
+const XL_G=[['St Code','sc',9],['St Name','sn',22],['Locality','loc',16],['Region','am',14],['ZFM','z',12],['Author Name','au',16],['Text','tx',70],['Class','cl',20],['Review Update Time','ut',20],['Review Submit Time','st',20],['Review Rating','rt',8],['Address','ad',40],['Address 1','ad1',30]];
+const XL_N=[['Zfm/Sr. Rfm','z',12],['REGION','am',14],['Site Code','sc',9],['Site Name','sn',22],['NPS MTD','nps',9]].concat(NPS_RC.map((c,i)=>[c,'rs'+i,11]),[['Total Responses','tot',10]]);
+const XL_R=[['ZFM Remarks','rem',50],['ZFM Action Classification','act',24],['Emp Name & Emp Code','emp',26],['Final Issue Status','fs',22],['Submitted','sub',14]];
+function xlSheet(cols,rows){const hdr=cols.map(c=>c[0]);const data=[hdr];
+ rows.forEach(r=>{const e=E[r.id]||{};data.push(cols.map(([h,k])=>{if(k.startsWith('rs'))return (r.rs||[])[+k.slice(2)]||0;
+  if(k==='emp')return e.en?(e.en+(e.ec?' ('+e.ec+')':'')):'';if(k==='sub')return SUB[r.amc]||SUB[r.zc]||'';if(REMK.includes(k))return e[k]||'';return r[k]??''}))});
+ const ws=XLSX.utils.aoa_to_sheet(data);const R=XLSX.utils.decode_range(ws['!ref']);
+ const bd={style:'thin',color:{rgb:'BFBFBF'}},B={top:bd,bottom:bd,left:bd,right:bd};
+ for(let r=R.s.r;r<=R.e.r;r++)for(let c=R.s.c;c<=R.e.c;c++){const a=XLSX.utils.encode_cell({r,c});if(!ws[a])ws[a]={t:'s',v:''};
+  ws[a].s=r===0?{font:{name:'Calibri',sz:11,bold:true},fill:{fgColor:{rgb:cols[c][0]&&XL_R.some(x=>x[0]===cols[c][0])?'FFE699':'FFC000'}},border:B,alignment:{vertical:'center',wrapText:true}}:{font:{name:'Calibri',sz:11},border:B,alignment:{vertical:'top'}}}
+ ws['!cols']=cols.map(c=>({wch:c[2]}));ws['!autofilter']={ref:ws['!ref']};ws['!freeze']={xSplit:0,ySplit:1};ws['!views']=[{state:'frozen',ySplit:1}];return ws}
+function exportRows(g,n,name){if(typeof XLSX==='undefined')return toast('Excel library not loaded. Check internet and reload.');
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,xlSheet(XL_G.concat(XL_R),g),'Google reviews');XLSX.utils.book_append_sheet(wb,xlSheet(XL_N.concat(XL_R),n),'NPS <40');
+ XLSX.writeFile(wb,name);toast('Excel downloaded · '+name)}
+function exportScope(){const g=S.role==='Admin'?G.filter(r=>gVis(r)&&filt(r)):gScope().filter(filt),n=N.filter(r=>inScope(r)&&filt(r));
+ exportRows(g,n,`Google_NPS_Review_${CUR}_${S.role==='Admin'?'All':S.name.replace(/\s+/g,'_')}.xlsx`)}
+function exportWeek(){exportRows(G,N,`Google_NPS_Review_${CUR}_Final.xlsx`)}
+function queueReminder(){if(!W.id)return;DB.queue({type:'reminder',wk:W.id,target:'pending'}).then(()=>toast('Reminder queued · Outlook sends within 5 min')).catch(e=>toast('Could not queue: '+(e.code||e.message)))}
+async function doPublish(){if(!W.id)return;const p=G.filter(r=>BC(r.cl)&&!ok(E[r.id])).length+N.filter(r=>!ok(E[r.id])).length;
+ if(!confirm(`Publish ${CUR}?\n\n${p} rows are still pending and will be reported as not actioned.\nAll rows lock; only admins can change final status after this.\nThe final report mail goes to the COO, ZFMs and AMs.`))return;
+ try{await DB.publish(W.id);toast('Published · final report queued',4000);loadAll()}catch(e){toast('Could not publish: '+(e.code||e.message),5000)}}
+
+/* =====================================================================================
+   Parsing uploads (browser side)
+   ===================================================================================== */
+const KW=[['UPI Issue',/\bupi\b|paytm|phonepe|gpay|qr code/],
+ ['Behaviour',/rude|behav|misbehav|attitude|arrogan|shout|insult|abus|manner|unprofessional|harass|guard|बदतमीज|व्यवहार|बत्तमीज/],
+ ['Cash Till delays',/queue|long line|billing|counter|cash till|waiting|wait|slow|checkout|लाइन|बिलिंग/],
+ ['Hygiene / Maintenance',/dirty|clean|smell|hygien|washroom|toilet|गंदा/],
+ ['AC problems',/\bac\b|air condition|ventilat/],
+ ['Merchandise Quality issues',/quality|expire|damage|fake|defect|torn|stock|price|offer|mrp|coupon|discount|loyalty|points/]];
+function classify(t){t=String(t||'').toLowerCase().trim();if(!t)return 'General /Not specified';for(const[c,r]of KW)if(r.test(t))return c;return 'General /Not specified'}
+const UP={sm:null,g:null,n:null};
+function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;
+ if(/\.csv$/i.test(f.name))r.readAsText(f,'utf-8');else r.readAsArrayBuffer(f)})}
+async function tableFrom(f){const raw=await readFile(f);
+ if(/\.csv$/i.test(f.name)){const p=Papa.parse(raw.replace(/^﻿/,''),{header:true,skipEmptyLines:true});return{sheets:{CSV:p.data}}}
+ const wb=XLSX.read(raw,{type:'array',cellDates:true});const sheets={};wb.SheetNames.forEach(n=>{sheets[n]=XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:'',raw:false})});return{sheets}}
+const col=(row,...names)=>{const ks=Object.keys(row);for(const n of names){const k=ks.find(k=>k.replace(/\s+/g,' ').trim().toLowerCase()===n.toLowerCase());if(k!==undefined)return row[k]}return ''};
+const colLike=(row,re)=>{const k=Object.keys(row).find(k=>re.test(k));return k!==undefined?row[k]:''};
+async function parseStoreMaster(f){const {sheets}=await tableFrom(f);const rows=Object.values(sheets)[0]||[];
+ const map={},am={},zf={};let noMail=0;
+ rows.forEach(r=>{const sc=String(col(r,'StoreCode','Store Code')).trim();if(!sc)return;
+  const act=String(col(r,'Active')).trim().toUpperCase();if(act&&act!=='Y')return;
+  const o={sn:String(col(r,'StoreName','Store Name')).trim(),am:String(col(r,'AM Name')).trim(),amc:String(col(r,'AM Code')).replace(/\.0$/,'').trim(),amm:String(col(r,'AM Mail','AM Email')).trim().toLowerCase(),
+   z:String(col(r,'ZFM Name')).trim(),zc:String(col(r,'ZFM Code')).replace(/\.0$/,'').trim(),zm:String(col(r,'ZFM Email','ZFM Mail')).trim().toLowerCase()};
+  map[sc]=o;if(o.amc)am[o.amc]=o;if(o.zc)zf[o.zc]=o});
+ Object.values(am).forEach(o=>{if(!o.amm)noMail++});Object.values(zf).forEach(o=>{if(!o.zm)noMail++});
+ return{file:f.name,map,am,zf,stores:Object.keys(map).length,noMail}}
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
+ const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return[y,w]}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+async function parseGoogle(f,sm){const {sheets}=await tableFrom(f);const rows=Object.values(sheets)[0]||[];
+ const rt={1:0,2:0,3:0,4:0,5:0};let dmin=null,dmax=null;const out=[],unm=new Set();
+ rows.forEach(r=>{const rate=parseInt(col(r,'Review Rating'))||0;if(rt[rate]!==undefined)rt[rate]++;
+  const ut=String(col(r,'Review Update Time')).slice(0,19);const d=ut?new Date(ut.replace(' ','T')):null;
+  if(d&&!isNaN(d)){if(!dmin||d<dmin)dmin=d;if(!dmax||d>dmax)dmax=d}
+  if(rate<1||rate>2)return;const sc=String(col(r,'Store Code')).trim();const m=sm.map[sc];if(!m)unm.add(sc);const o=m||{};
+  out.push({type:'G',sc,sn:o.sn||String(col(r,'Business Name')),loc:String(col(r,'Sub Locality')),am:o.am||'',amc:o.amc||'',amm:o.amm||'',z:o.z||'',zc:o.zc||'',zm:o.zm||'',
+   au:String(col(r,'Author Name')),tx:String(col(r,'Text'))||'(rating only, no text)',cl:classify(col(r,'Text')),ut,st:String(col(r,'Review Submit Time')).slice(0,19),rt:rate,ad:String(col(r,'Address')),ad1:String(col(r,'Address 1'))})});
+ if(!dmax)throw new Error('No Review Update Time found. Is this the Google review CSV?');
+ const [y,w]=isoWeek(dmax);const wk=`${y}-W${String(w).padStart(2,'0')}`;
+ const range=`${dmin.getDate()} ${MON[dmin.getMonth()]} – ${dmax.getDate()} ${MON[dmax.getMonth()]}`;
+ return{file:f.name,wk,label:'W'+w,range,csv:rows.length,rt,rows:out,unmapped:[...unm].filter(Boolean),to:dmax}}
+async function parseNps(f,sm){const {sheets}=await tableFrom(f);
+ let name=Object.keys(sheets).find(n=>/revised nps\s*<\s*40/i.test(n))||Object.keys(sheets).find(n=>(sheets[n][0]&&Object.keys(sheets[n][0]).some(k=>/site code/i.test(k))));
+ if(!name)throw new Error('No sheet with a "Site Code" column found');
+ const rows=sheets[name].filter(r=>String(col(r,'Site Code')).trim());const keys=Object.keys(rows[0]||{});
+ const mtdKey=keys.find(k=>/mtd/i.test(k))||keys[4];const out=[],unm=new Set();
+ rows.forEach(r=>{const sc=String(col(r,'Site Code')).trim();const m=sm.map[sc];if(!m)unm.add(sc);const o=m||{};
+  out.push({type:'N',sc,sn:o.sn||String(col(r,'Site Name')),am:o.am||String(col(r,'REGION')),amc:o.amc||'',amm:o.amm||'',z:o.z||String(col(r,'Zfm/Sr. Rfm')),zc:o.zc||'',zm:o.zm||'',
+   nps:Math.round(parseFloat(r[mtdKey])*10)/10||0,rs:NPS_RC.map(c=>parseInt(colLike(r,new RegExp('^'+c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')))||0),tot:parseInt(col(r,'Total Responses'))||0})});
+ return{file:f.name,sheet:name,mtd:String(mtdKey).replace(/\s+/g,' ').trim(),rows:out,unmapped:[...unm].filter(Boolean)}}
+
+/* =====================================================================================
+   Upload & Publish tab (admin)
+   ===================================================================================== */
+function tabPub(){const sm=S.smMeta;
+ const nextWed=d=>{const x=new Date(d);x.setDate(x.getDate()+((10-x.getDay())%7||7));return `${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}, 6 PM`};
+ const g=UP.g,n=UP.n;
+ const cls=g?ALLCL.map(c=>[c,g.rows.filter(r=>r.cl===c).length]):null;
+ $('body').innerHTML=`<div class="note">Weekly routine: 1) store master if it changed · 2) Google review CSV · 3) NPS file · 4) Open week. Older weeks stay in the database and feed Repeat stores.</div>
+ <div class="secs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+ <div class="subbox"><div class="h">1 · Store master</div><div style="font-size:12.5px;color:var(--mut);margin-bottom:8px">${sm?`Current: <b>${esc(sm.file)}</b> · ${sm.stores} stores · ${sm.ams} AMs · ${sm.zfms} ZFMs`:'Not uploaded yet'}</div>
+  <input type="file" id="fSm" accept=".csv,.xlsx">${UP.sm?`<div class="ck"><span class="d y">✓</span>${UP.sm.stores} active stores · ${Object.keys(UP.sm.am).length} AMs · ${Object.keys(UP.sm.zf).length} ZFMs${UP.sm.noMail?` · <b style="color:var(--red)">${UP.sm.noMail} without mail ID</b>`:''}</div><button class="btn pk" id="bSm">Save store master and users</button>`:''}</div>
+ <div class="subbox"><div class="h">2 · Google review CSV</div><div style="font-size:12.5px;color:var(--mut);margin-bottom:8px">Review-*.csv as downloaded</div>
+  <input type="file" id="fG" accept=".csv,.xlsx">${g?`<div class="ck"><span class="d y">✓</span><b>${esc(g.label)}</b> · ${esc(g.range)} · ${g.csv} reviews · ${g.rows.length} poor · ${g.rows.filter(r=>BC(r.cl)).length} behaviour + cash till</div>${g.unmapped.length?`<div class="ck"><span class="d">!</span><span style="color:var(--red)">Unmapped: ${esc(g.unmapped.join(', '))}</span></div>`:''}`:''}</div>
+ <div class="subbox"><div class="h">3 · NPS &lt;40 file</div><div style="font-size:12.5px;color:var(--mut);margin-bottom:8px">Excel with a "Site Code" sheet (optional)</div>
+  <input type="file" id="fN" accept=".xlsx,.xls,.csv">${n?`<div class="ck"><span class="d y">✓</span>${n.rows.length} stores · ${esc(n.mtd)} · sheet "${esc(n.sheet)}"</div>${n.unmapped.length?`<div class="ck"><span class="d">!</span><span style="color:var(--red)">Unmapped: ${esc(n.unmapped.join(', '))}</span></div>`:''}`:''}</div></div>
+ ${g?`<div class="card"><div class="ch"><h2>4 · Open week ${esc(g.label)}</h2><span class="m">${esc(g.range)} · review the classes, then open</span></div><div style="padding:12px 16px">
+  <table><thead><tr>${cls.map(c=>`<th class="r" style="white-space:normal">${c[0]}</th>`).join('')}<th class="r">Total</th></tr></thead><tbody><tr>${cls.map(c=>`<td class="r"><b>${c[1]}</b></td>`).join('')}<td class="r"><b>${g.rows.length}</b></td></tr></tbody></table>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px"><label style="font-size:13px">Due <input class="fi" id="due" style="display:inline-block;width:200px" value="${esc(nextWed(new Date()))}"></label>
+  <label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="qOpen" checked> Queue batch-open mail to AMs now</label><div class="sp"></div>
+  <button class="btn pk" id="bOpen">✓ Open week ${esc(g.label)}</button></div><div class="err" id="oerr" style="color:var(--red);font-size:12.5px;margin-top:6px"></div></div></div>`:''}
+ <div class="card"><div class="ch"><h2>Weekly batches</h2><span class="m">only the current week shows to AMs and ZFMs</span></div>
+ <table><thead><tr><th>Week</th><th>Dates</th><th class="r">Reviews</th><th class="r">Poor</th><th class="r">Behaviour + cash till</th><th class="r">NPS &lt;40</th><th>Status</th><th></th></tr></thead><tbody>
+ ${(S.wks||[]).slice().reverse().map(w=>`<tr><td><b>${esc(w.label)}</b>${w.id===W.id?' <span class="tg in">current</span>':''}</td><td>${esc(w.range)}</td><td class="r">${w.csv||0}</td><td class="r">${w.poor||0}</td><td class="r">${w.bc||0}</td><td class="r">${w.nps||0}</td><td>${w.status==='published'?'<span class="tg ok">Published · locked</span>':'<span class="tg in">Open · filling</span>'}</td>
+  <td>${w.id===W.id?`<button class="btn sm" data-xl>⤓ Excel</button>`:`<button class="btn sm" data-cur="${esc(w.id)}">Make current</button>`}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No weeks yet</td></tr>'}</tbody></table></div>
+ ${usersCard()}`;
+ const on=(id,f)=>{const el=$(id);if(el)el.onchange=async()=>{const file=el.files[0];if(!file)return;try{toast('Reading '+file.name+'…');await f(file);render()}catch(e){console.error(e);toast('Could not read file: '+e.message,6000)}}};
+ on('fSm',async f=>{UP.sm=await parseStoreMaster(f)});
+ on('fG',async f=>{const sm=UP.sm||await smLoad();if(!sm)throw new Error('Upload the store master first');UP.g=await parseGoogle(f,sm)});
+ on('fN',async f=>{const sm=UP.sm||await smLoad();if(!sm)throw new Error('Upload the store master first');UP.n=await parseNps(f,sm)});
+ if($('bSm'))$('bSm').onclick=saveStoreMaster;
+ if($('bOpen'))$('bOpen').onclick=openWeek;
+ document.querySelectorAll('[data-xl]').forEach(b=>b.onclick=exportWeek);
+ document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=async()=>{if(!confirm('Make '+b.dataset.cur+' the current week for everyone?'))return;await DB.setDoc('meta/app',{curWk:b.dataset.cur},true);loadAll()});
+ bindUsers()}
+async function smLoad(){const d=await DB.getDoc('meta/storemaster');if(!d)return null;const map=JSON.parse(d.json);return{map,file:d.file}}
+async function saveStoreMaster(){const sm=UP.sm;const b=$('bSm');b.disabled=true;b.textContent='Saving…';
+ try{const W_=[];const lk=(k,mail)=>{if(k&&mail)W_.push(['lookup/'+String(k).replace(/\//g,'_'),{mail}])};
+  Object.values(sm.zf).forEach(o=>{if(!o.zm)return;W_.push(['users/'+o.zm,{code:o.zc,role:'ZFM',name:o.z,mail:o.zm,zc:o.zc,z:o.z},true]);lk(o.zc.toUpperCase(),o.zm);lk(o.zm,o.zm)});
+  Object.values(sm.am).forEach(o=>{if(!o.amm)return;W_.push(['users/'+o.amm,{code:o.amc,role:'AM',name:o.am,mail:o.amm,zc:o.zc,z:o.z},true]);lk(o.amc.toUpperCase(),o.amm);lk(o.amm,o.amm)});
+  ADMIN_MAILS.forEach((m,i)=>{W_.push(['users/'+m,{code:'ADMIN'+(i+1),role:'Admin',name:i?'Aishveriya Arora':'Shubhendu Sinha',mail:m},true]);lk('ADMIN'+(i+1),m)});
+  W_.push(['meta/storemaster',{json:JSON.stringify(sm.map),file:sm.file,stores:sm.stores,ams:Object.keys(sm.am).length,zfms:Object.keys(sm.zf).length,at:DB.ts(),by:S.mail}]);
+  await DB.writeMany(W_);S.smMeta={file:sm.file,stores:sm.stores,ams:Object.keys(sm.am).length,zfms:Object.keys(sm.zf).length};UP.sm=null;
+  toast('Store master saved · '+W_.length+' records',4000);loadAll()}
+ catch(e){b.disabled=false;b.textContent='Save store master and users';toast('Could not save: '+(e.code||e.message),6000)}}
+async function openWeek(){const g=UP.g,n=UP.n,er=$('oerr'),b=$('bOpen');er.textContent='';
+ const ex=(S.wks||[]).find(w=>w.id===g.wk);
+ if(ex&&!confirm(`${g.label} already exists (${ex.status}). Replace its rows?\n\nAll remarks already filled for ${g.label} will be lost.`))return;
+ b.disabled=true;b.textContent='Opening…';
+ try{if(ex)await DB.deleteWhere('rows','wk',g.wk);
+  const W_=[];g.rows.forEach((r,i)=>W_.push([`rows/${g.wk}_G${String(i+1).padStart(4,'0')}`,Object.assign({wk:g.wk},r)]));
+  (n?n.rows:[]).forEach((r,i)=>W_.push([`rows/${g.wk}_N${String(i+1).padStart(4,'0')}`,Object.assign({wk:g.wk},r)]));
+  await DB.writeMany(W_);
+  await DB.setDoc('weeks/'+g.wk,{label:g.label,range:g.range,due:$('due').value,status:'open',csv:g.csv,rt:g.rt,poor:g.rows.length,bc:g.rows.filter(r=>BC(r.cl)).length,nps:n?n.rows.length:0,
+   mtd:n?n.mtd:'',npsFile:n?n.file:'',csvFile:g.file,unmapped:g.unmapped.length+(n?n.unmapped.length:0),openedAt:DB.ts(),openedBy:S.mail});
+  await DB.setDoc('meta/app',{curWk:g.wk},true);
+  if($('qOpen').checked)await DB.queue({type:'batchopen',wk:g.wk});
+  UP.g=null;UP.n=null;toast(g.label+' is open'+($('qOpen').checked?' · batch-open mail queued':''),4000);loadAll()}
+ catch(e){b.disabled=false;b.textContent='✓ Open week '+g.label;er.textContent='Could not open: '+(e.code||e.message)}}
+
+/* ---------------- Users and PINs ---------------- */
+function usersCard(){const L=USERS.slice().sort((a,b)=>(a.role==='Admin'?'0':a.role==='ZFM'?a.name:a.z||'').localeCompare(b.role==='Admin'?'0':b.role==='ZFM'?b.name:b.z||'')||(a.role==='ZFM'?-1:b.role==='ZFM'?1:String(a.name).localeCompare(b.name)));
+ const ll=u=>u.lastLogin&&u.lastLogin.toDate?u.lastLogin.toDate().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+ return `<div class="card"><div class="ch"><h2>Users and PINs</h2><span class="m">${L.length} users from the store master · PINs are set by each user and never visible to admins</span></div>
+ <div data-scroll style="max-height:340px;overflow:auto"><table><thead style="position:sticky;top:0"><tr><th>Role</th><th>Name</th><th>Emp code</th><th>Company mail ID</th><th>ZFM</th><th>PIN</th><th>Last sign-in</th><th></th></tr></thead><tbody>
+ ${L.map(u=>`<tr><td>${esc(u.role)}</td><td><b>${esc(u.name)}</b></td><td>${esc(u.code)}</td><td>${esc(u.mail)}</td><td>${esc(u.role==='AM'?u.z:'')}</td><td>${u.pinSet?'<span class="tg ok">PIN set</span>':'<span class="tg gy">Not set yet</span>'}</td><td>${ll(u)}</td>
+  <td><button class="btn sm" data-pin="${esc(u.mail)}">${u.pinSet?'Reset PIN':'Send PIN link'}</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Upload the store master to create users</td></tr>'}</tbody></table></div></div>`}
+function bindUsers(){document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=async()=>{b.disabled=true;
+ try{await DB.sendPinLink(b.dataset.pin);toast('PIN link sent to '+b.dataset.pin,4000);b.textContent='Link sent'}catch(e){b.disabled=false;toast('Could not send: '+(e.code||e.message),5000)}})}
+
+/* =====================================================================================
+   Mail Center (admin)
+   ===================================================================================== */
+const SCHED_DEF=[{id:'batchopen',name:'Batch open',type:'batchopen',dow:1,hhmm:'11:00',on:true,who:'Each AM · CC ZFM'},
+ {id:'rem1',name:'Reminder 1',type:'reminder',dow:2,hhmm:'16:00',on:true,who:'Pending AMs · CC ZFM'},
+ {id:'rem2',name:'Reminder 2 · last day',type:'reminder',dow:3,hhmm:'14:00',on:true,who:'Pending AMs · CC ZFM + Central Ops'},
+ {id:'escal',name:'Escalation',type:'escalation',dow:3,hhmm:'18:30',on:false,who:'Pending AM list to ZFMs and COO'}];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function tabMail(){
+ const hb=HB.map(h=>({...h,t:h.at&&h.at.toDate?h.at.toDate():null})).sort((a,b)=>(b.t||0)-(a.t||0));
+ const live=hb.filter(h=>h.t&&Date.now()-h.t<12*60e3);
+ const pend=Object.keys(AMS).filter(a=>!SUB[a]&&!SUB[AMS[a].zc]).map(a=>{const g=G.filter(r=>r.amc===a&&BC(r.cl)),n=N.filter(r=>r.amc===a);return{a,n:AMS[a].n,z:AMS[a].z,gp:g.filter(r=>!ok(E[r.id])).length,np:n.filter(r=>!ok(E[r.id])).length}}).filter(x=>x.gp+x.np>0);
+ S.mto=S.mto||'pend';const nT=S.mto==='pend'?pend.length:S.mto==='all'?Object.keys(AMS).length:Object.keys(ZFM).length;
+ const ex=pend[0]||{n:'Area Manager',z:'ZFM',gp:2,np:1,a:''};
+ const body=S.mbody??'Dear {AM},\n\nYour {Week} remarks are still pending: {Google_Pending} Google reviews and {NPS_Pending} NPS <40 stores.\nPlease fill and submit by {Due}. Your ZFM {ZFM} is copied.\n\n{Portal_Button}\n{Pending_Table}';
+ const subj=S.msubj??'Reminder · {Week} remarks pending · {AM} · due {Due}';
+ const fill=t=>esc(t).replace(/\{AM\}/g,`<b>${esc(ex.n)}</b>`).replace(/\{Google_Pending\}/g,`<b>${ex.gp}</b>`).replace(/\{NPS_Pending\}/g,`<b>${ex.np}</b>`).replace(/\{Due\}/g,`<b>${esc(W.due||'')}</b>`).replace(/\{Week\}/g,esc(CUR)).replace(/\{ZFM\}/g,esc(ex.z))
+  .replace(/\{Portal_Button\}/g,'<span style="display:inline-block;background:var(--pink);color:#fff;border-radius:6px;padding:6px 14px;font-weight:700;font-size:12.5px">Open Google NPS Review</span>')
+  .replace(/\{Pending_Table\}/g,`<table style="margin-top:6px"><thead><tr><th>St code</th><th>Store</th><th>Section</th></tr></thead><tbody>${[...G.filter(r=>r.amc===ex.a&&BC(r.cl)&&!ok(E[r.id])).map(r=>[r.sc,r.sn,'Google · '+r.cl]),...N.filter(r=>r.amc===ex.a&&!ok(E[r.id])).map(r=>[r.sc,r.sn,'NPS '+r.nps])].slice(0,5).map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')}</tbody></table>`).replace(/\n/g,'<br>');
+ const sched=SCHED.length?SCHED.slice().sort((a,b)=>(a.dow-b.dow)||String(a.hhmm).localeCompare(b.hhmm)):null;
+ const mq=MAILQ.map(m=>({...m,t:m.createdAt&&m.createdAt.toDate?m.createdAt.toDate():null}));
+ const wkAgo=Date.now()-7*864e5;
+ $('body').innerHTML=`<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+ <div class="kpi" style="--k:${live.length?'var(--ok)':'var(--red)'}"><div class="l">Outlook sender</div><div class="v num" style="color:${live.length?'var(--ok)':'var(--red)'};font-size:20px">● ${live.length?'Online':'Offline'}</div><div class="d">${hb.length?hb.slice(0,2).map(h=>esc(h.pc)+' · '+(h.t?h.t.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—')).join(' | '):'no sender has checked in yet'}</div></div>
+ <div class="kpi"><div class="l">Queued</div><div class="v num">${mq.filter(m=>m.status==='queued'||m.status==='sending').length}</div><div class="d">waiting for Outlook</div></div>
+ <div class="kpi" style="--k:var(--pink)"><div class="l">Sent · last 7 days</div><div class="v num">${mq.filter(m=>m.status==='sent'&&m.t&&m.t>wkAgo).reduce((a,m)=>a+(m.count||1),0)}</div><div class="d">mails, all types</div></div>
+ <div class="kpi" style="--k:var(--red)"><div class="l">Failed</div><div class="v num" style="color:var(--red)">${mq.filter(m=>m.status==='failed').length}</div><div class="d">see mail log</div></div></div>
+ <div style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px">
+ <div class="card"><div class="ch"><h2>Custom mail</h2><span class="m">placeholders fill per AM · goes to the queue, Outlook sends</span></div><div style="padding:12px 16px">
+  ${rad('To','mto',[['pend',`Pending AMs (${pend.length})`],['all',`All AMs (${Object.keys(AMS).length})`],['zfm',`ZFMs (${Object.keys(ZFM).length})`]])}
+  <div style="display:flex;gap:10px;margin:10px 0"><label style="font-size:12.5px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="cz" checked> CC their ZFM</label><label style="font-size:12.5px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="co" checked> CC Central Ops</label><label style="font-size:12.5px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="ca"> Attach their Excel</label></div>
+  <div style="font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px">SUBJECT</div><input class="fi" id="ms" style="font-size:13.5px;padding:8px" value="${esc(subj)}">
+  <div style="font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px">BODY</div><textarea class="fi" id="mb" style="min-height:170px;font-size:13.5px;line-height:1.5">${esc(body)}</textarea>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">${['{AM}','{ZFM}','{Week}','{Google_Pending}','{NPS_Pending}','{Due}','{Pending_Table}','{Portal_Button}'].map(p=>`<span class="tg in" style="cursor:pointer" data-ph="${p}">${p}</span>`).join('')}</div>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><label style="font-size:12.5px">Send at <input class="fi" type="datetime-local" id="mat" style="display:inline-block;width:210px"></label><div class="sp"></div><button class="btn pk" id="mq">✉ Queue ${nT} mails</button></div>
+  <div style="font-size:11.5px;color:var(--mut);margin-top:4px">Leave "Send at" empty to send within 5 minutes.</div></div></div>
+ <div class="card"><div class="ch"><h2>Preview · ${esc(ex.n)}</h2><span class="m">${S.mto==='zfm'?'ZFM mail uses the same text with their AM list':'To '+esc(ex.n)+' · CC ZFM '+esc(ex.z)}</span></div>
+  <div style="padding:10px 18px 4px;font-family:Calibri,Arial,sans-serif;font-size:14px"><b>Subject:</b> ${fill(subj)}</div>
+  <div style="padding:10px 18px 14px;font-family:Calibri,Arial,sans-serif;font-size:14px;line-height:1.5;border-top:4px solid #0B1E3F">${fill(body)}</div></div></div>
+ <div class="card"><div class="ch"><h2>Scheduled mails</h2><span class="m">IST · checked every 5 min by Outlook · on submit and on publish mails are always instant</span><div class="sp"></div>${sched?'':'<button class="btn sm pk" id="schDef">Create default schedule</button>'}</div>
+ <table><thead><tr><th>Mail</th><th>Day</th><th>Time</th><th>Recipients</th><th>Last run</th><th>Status</th><th></th></tr></thead><tbody>
+ ${(sched||SCHED_DEF).map(x=>`<tr data-sid="${x.id}"><td><b>${esc(x.name)}</b></td><td><select class="fi" data-sk="dow" style="width:80px" ${sched?'':'disabled'}>${DOW.map((d,i)=>`<option value="${i}" ${+x.dow===i?'selected':''}>${d}</option>`).join('')}</select></td>
+  <td><input class="fi" type="time" data-sk="hhmm" value="${esc(x.hhmm)}" style="width:110px" ${sched?'':'disabled'}></td><td>${esc(x.who||'')}</td><td>${esc(x.lastRun||'—')}</td>
+  <td><span class="tg ${x.on?'ok':'gy'}" data-tog style="cursor:pointer">${x.on?'On':'Off'}</span></td><td>${sched?`<button class="btn sm" data-sn="${x.type}">Send now</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><div class="ch"><h2>Mail log</h2><span class="m">latest 60 jobs</span></div>
+ <div data-scroll style="max-height:320px;overflow:auto"><table><thead style="position:sticky;top:0"><tr><th>Queued</th><th>Job</th><th>By</th><th class="r">Mails</th><th>Status</th><th>Sent by PC</th></tr></thead><tbody>
+ ${mq.map(m=>`<tr><td>${m.t?m.t.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—'}</td><td>${esc({submit:'On submit · '+(m.code||''),batchopen:'Batch open',reminder:'Reminder',escalation:'Escalation',final:'Final report',custom:'Custom · '+(m.subject||'')}[m.type]||m.type)}</td><td>${esc((m.createdBy||'').split('@')[0])}</td><td class="r">${m.count||''}</td>
+  <td><span class="tg ${m.status==='sent'?'ok':m.status==='failed'?'rd':'am'}">${esc(m.status)}${m.err?' · '+esc(m.err):''}</span></td><td>${esc(m.lockBy||'')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No mails yet</td></tr>'}</tbody></table></div></div>`;
+ bindF();
+ const mb=$('mb'),ms=$('ms');mb.oninput=()=>{S.mbody=mb.value};ms.oninput=()=>{S.msubj=ms.value};mb.onchange=ms.onchange=()=>render();
+ document.querySelectorAll('[data-ph]').forEach(p=>p.onclick=()=>{const i=mb.selectionStart||mb.value.length;mb.value=mb.value.slice(0,i)+p.dataset.ph+mb.value.slice(i);S.mbody=mb.value;render()});
+ $('mq').onclick=async()=>{const at=$('mat').value;const b=$('mq');b.disabled=true;
+  try{await DB.queue({type:'custom',wk:W.id||'',target:S.mto,ccZfm:$('cz').checked,ccOps:$('co').checked,attach:$('ca').checked,subject:ms.value,body:mb.value,sendAt:at?new Date(at).toISOString():''});
+   toast(`${nT} mails queued`+(at?' for '+at.replace('T',' '):' · Outlook sends within 5 min'),4000);S.mbody=null;S.msubj=null;loadAll()}catch(e){b.disabled=false;toast('Could not queue: '+(e.code||e.message),5000)}};
+ if($('schDef'))$('schDef').onclick=async()=>{await DB.writeMany(SCHED_DEF.map(x=>['sched/'+x.id,x]));toast('Default schedule created');loadAll()};
+ document.querySelectorAll('tr[data-sid]').forEach(tr=>{if(!sched)return;const id=tr.dataset.sid;
+  tr.querySelectorAll('[data-sk]').forEach(f=>f.onchange=async()=>{const v=f.dataset.sk==='dow'?+f.value:f.value;await DB.setDoc('sched/'+id,{[f.dataset.sk]:v},true);const x=SCHED.find(s=>s.id===id);if(x)x[f.dataset.sk]=v;toast('Schedule saved')});
+  tr.querySelector('[data-tog]').onclick=async()=>{const x=SCHED.find(s=>s.id===id);x.on=!x.on;await DB.setDoc('sched/'+id,{on:x.on},true);render()};
+  const sn=tr.querySelector('[data-sn]');if(sn)sn.onclick=async()=>{await DB.queue({type:sn.dataset.sn,wk:W.id});toast('Queued · Outlook sends within 5 min');loadAll()}})}
+
+/* ---------------- boot ---------------- */
+(async()=>{
+ if(typeof firebase==='undefined'){$('app').innerHTML='<div class="loading" style="color:var(--red)">Could not load Firebase. Check your internet connection and reload.</div>';return}
+ DB.init();
+ const hadLink=await handleActionLink();if(hadLink)renderLogin();
+ let first=true;
+ DB.onAuth(async u=>{
+  if(u){if(S.ls==='setpin')return;await onSignedIn(u)}
+  else{S.role=null;if(S.ls==='denied')S.ls='login';if(!hadLink||!first)renderLogin();else if(S.ls!=='setpin'&&S.ls!=='badlink')renderLogin()}
+  first=false});
+})();
+</script>
+</body></html>
