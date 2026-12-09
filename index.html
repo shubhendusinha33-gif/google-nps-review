@@ -628,6 +628,36 @@ th.npsg{background:#F1EAFA!important;color:var(--pur)!important}
 .spin{width:38px;height:38px;border:4px solid #D6E3F5;border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .subbox input[type=file]{font-size:12.5px;margin:4px 0 6px;max-width:100%}
 .rr-card button.lbtn[disabled]{opacity:.6;cursor:wait}
+.vabar{background:#FFF4E0;border-bottom:2px solid #F0C36D;padding:8px 22px;font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vasel{cursor:pointer;color:#fff;max-width:220px;background:rgba(255,255,255,.08)}.vasel option,.vasel optgroup{color:#1A2130;background:#fff}
+@media(max-width:760px){
+ html,body{overflow-x:hidden}
+ .top{flex-wrap:wrap;gap:6px!important;padding:10px 12px!important}.top .s{display:none}.top h1{font-size:15px!important}
+ .top .chip{font-size:11px!important;padding:4px 8px!important}.top .user{order:-1;margin-left:auto}.vasel{max-width:150px}
+ .tabs{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}.tabs>div{flex:0 0 auto}
+ .wrap{padding:10px!important}
+ .kpis,.secs{grid-template-columns:1fr!important}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .card .ch{flex-wrap:wrap}
+ .fbar,.rad{flex-wrap:wrap}
+ .sbar{flex-wrap:wrap!important;gap:8px!important}.sbar .btn{width:100%}.sbar .ck{flex:0 0 auto}
+ /* row tables become cards */
+ table.gx,table.nx{min-width:0!important;width:100%!important;table-layout:auto!important}
+ table.gx colgroup,table.nx colgroup,table.gx thead,table.nx thead{display:none}
+ table.gx tbody,table.nx tbody,table.gx tr,table.nx tr{display:block;width:100%}
+ table.gx tr[data-id],table.nx tr[data-id]{border:1px solid #D6E3F5;border-radius:10px;margin:0 0 12px;padding:8px 10px;background:#fff;box-shadow:0 1px 3px rgba(11,30,63,.06)}
+ table.gx td,table.nx td{display:flex;gap:10px;align-items:flex-start;border:0!important;padding:5px 0!important;position:static!important;width:auto!important;min-width:0!important;background:none!important;white-space:normal!important}
+ table.gx td::before,table.nx td::before{content:attr(data-l);flex:0 0 96px;font-size:11.5px;font-weight:700;color:#5A6472;text-transform:uppercase;letter-spacing:.02em;padding-top:2px}
+ table.gx td[data-l=""],table.nx td[data-l=""],table.gx td.gcol{display:none}
+ table.gx td .fi,table.nx td .fi{flex:1;width:100%!important;font-size:15px!important;min-height:40px}
+ table.gx td textarea.fi,table.nx td textarea.fi{min-height:90px}
+ table.gx td.rv{font-size:14px;line-height:1.45}
+ tr.cxr td{display:block!important}tr.cxr td::before{display:none}
+ [data-scroll]{max-height:none!important;overflow:visible!important}
+ /* other tables just scroll sideways */
+ .card>div:not([data-scroll])>table,.card>table{display:block;overflow-x:auto}
+ .lg{flex-direction:column;gap:4px}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -643,7 +673,7 @@ th.npsg{background:#F1EAFA!important;color:var(--pur)!important}
 const firebaseConfig={apiKey:"AIzaSyBKJBgjEcNYJAyCWrJx1tnEFYmD0yEXBSE",authDomain:"vmm-review-remarks.firebaseapp.com",projectId:"vmm-review-remarks",storageBucket:"vmm-review-remarks.firebasestorage.app",messagingSenderId:"484350004448",appId:"1:484350004448:web:149b0f919f138f824e5485"};
 const ADMIN_MAILS=['shubhendu.sinha@vishalretail.co.in','aishveriya.arora@vishalretail.co.in'];
 const ADMIN_CODES=['6020922','6027250'];
-const APP_VER='v10';
+const APP_VER='v11';
 const LOGO='data:image/jpeg;base64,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';
 const ALLCL=['Behaviour','Cash Till delays','General /Not specified','Merchandise Quality issues','Hygiene / Maintenance','AC problems','UPI Issue'];
 const BCL=['Behaviour','Cash Till delays'];
@@ -653,7 +683,8 @@ const NEEDEMP=a=>a&&a!=='No Action';
 const NPS_RC=['Bad Quality products','Basket not available','Clothes in trial room','Crowded trial room','Poor Staff Behaviour','Product not available','Store not clean','Very slow billing'];
 
 /* ---------- state ---------- */
-let G=[],N=[],HIST=[],WKS=[],CUR='',W={},USERS=[],HB=[],SCHED=[],MAILQ=[];
+let G=[],N=[],HIST=[],WKS=[],CUR='',W={},USERS=[],HB=[],SCHED=[],MAILQ=[],LOGINS=[];
+const SESSION_MIN=30; // auto sign-out after this many idle minutes
 const E={},SUB={};
 const ZFM={},AMS={},AMAIL={},ZMAIL={};
 const S={role:null,me:null,name:'',mail:'',tab:'sum',z:'',a:'',cls:'BC',st:'all',rep:'2',gx:false,ls:'login'};
@@ -715,7 +746,9 @@ const DB=(()=>{
   }
   return{meta,wks,cur,last4,g,n,hist,subs}}
  async function adminExtras(){const sm=await fs.doc('meta/storemaster').get();S.smMeta=sm.exists?(({file,stores,ams,zfms})=>({file,stores,ams,zfms}))(sm.data()):null;return{users:await qs(fs.collection('users')),hb:await qs(fs.collection('hb')),sched:await qs(fs.collection('sched')),
-   mailq:(await qs(fs.collection('mailq').orderBy('createdAt','desc').limit(60)))}}
+   mailq:(await qs(fs.collection('mailq').orderBy('createdAt','desc').limit(60))),
+   logins:(await qs(fs.collection('logins').orderBy('at','desc').limit(400)).catch(()=>[]))}}
+ async function logEvent(ev){try{const ua=navigator.userAgent;await fs.collection('logins').add({mail:S.mail||lower(auth.currentUser&&auth.currentUser.email),name:S.name||'',role:S.role||'',code:S.me||'',ev,at:ts(),dev:/Mobi|Android|iPhone|iPad/i.test(ua)?'Mobile':'Desktop',br:/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':/Firefox\//.test(ua)?'Firefox':'Other'})}catch(e){console.warn('log',e)}}
  const T={};
  function saveRow(id,patch){T[id]=Object.assign(T[id]||{},patch);clearTimeout(T['_'+id]);
   T['_'+id]=setTimeout(async()=>{const p=T[id];delete T[id];p.by=S.mail;p.at=ts();
@@ -738,7 +771,7 @@ const DB=(()=>{
   for(let i=0;i<d.docs.length;i+=400){const b=fs.batch();d.docs.slice(i,i+400).forEach(x=>b.update(x.ref,{lock:true}));await b.commit()}
   await fs.doc('weeks/'+wk).update({status:'published',publishedAt:ts(),publishedBy:S.mail});
   await queue({type:'final',wk})}
- return{init,lookup,signIn,sendPinLink,verifyCode,confirmPin,signOut,onAuth,profile,touchLogin,load,adminExtras,saveRow,flush,setClass,submit,queue,writeMany,deleteWhere,getDoc,setDoc,delDoc,publish,ts,lower}
+ return{logEvent,init,lookup,signIn,sendPinLink,verifyCode,confirmPin,signOut,onAuth,profile,touchLogin,load,adminExtras,saveRow,flush,setClass,submit,queue,writeMany,deleteWhere,getDoc,setDoc,delDoc,publish,ts,lower}
 })();
 function markSaved(st,e){const el=$('savest');if(!el)return;
  if(st===null){el.textContent='Saving…';el.style.color='var(--amb)'}else if(st){el.textContent='✓ Saved '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});el.style.color='var(--ok)'}
@@ -757,14 +790,14 @@ function applyData(d){
  if(W.status==='published')[...G,...N].forEach(r=>{SUB[r.amc]=SUB[r.amc]||'published'});
 }
 async function loadAll(){$('app').innerHTML=`<div class="loading"><div class="spin"></div>Loading ${esc(S.name)}'s data…</div>`;
- try{applyData(await DB.load());if(S.role==='Admin'){const x=await DB.adminExtras();USERS=x.users;HB=x.hb;SCHED=x.sched;MAILQ=x.mailq}render()}
+ try{applyData(await DB.load());if(S.role==='Admin'){const x=await DB.adminExtras();USERS=x.users;HB=x.hb;SCHED=x.sched;MAILQ=x.mailq;LOGINS=x.logins||[]}render()}
  catch(e){console.error(e);$('app').innerHTML=`<div class="loading" style="color:var(--red)">Could not load data: ${esc(e.message||e)}<br><button class="btn" onclick="loadAll()">Retry</button> <button class="btn" onclick="DB.signOut()">Sign out</button></div>`}}
 /* ---------------- helpers ---------------- */
 const inScope=r=>S.role==='Admin'||(S.role==='ZFM'?r.zc===S.me:r.amc===S.me);
 const gVis=r=>S.role==='Admin'?(S.cls==='ALL'||(S.cls==='BC'?BC(r.cl):r.cl===S.cls)):BC(r.cl);
 const gScope=()=>G.filter(r=>inScope(r)&&BC(r.cl));
 const nScope=()=>N.filter(inScope);
-const locked=r=>!!(SUB[r.amc]||SUB[r.zc]);
+const locked=r=>!!(S.va||SUB[r.amc]||SUB[r.zc]);
 const ok=e=>!!(e&&e.rem&&e.rem.trim().length>=15&&e.act&&e.fs&&(!NEEDEMP(e.act)||(e.en&&e.en.trim()&&(!e.ec||/^\d{6,8}$/.test(e.ec)))));
 const filt=r=>(!S.z||r.z===S.z)&&(!S.a||r.am===S.a)&&(S.st==='all'||(S.st==='pend'?!ok(E[r.id]):ok(E[r.id])));
 const pct=(a,b)=>b?Math.round(a/b*100):100;
@@ -772,20 +805,21 @@ const pct=(a,b)=>b?Math.round(a/b*100):100;
 /* ---------------- shell ---------------- */
 function tabs(){const gp=gScope().filter(r=>!ok(E[r.id])).length,np=nScope().filter(r=>!ok(E[r.id])).length;
  const t=[['sum','Summary',0],['g','Google reviews',gp],['n','NPS <40',np],['rep','Repeat stores · 4 wks',0]];
- if(S.role==='Admin'){t.push(['pub','Upload & Publish',0]);t.push(['mail','Mail Center',0])}return t}
+ if(S.role==='Admin'){t.push(['pub','Upload & Publish',0]);t.push(['mail','Mail Center',0]);t.push(['log','Access log',0])}return t}
 function render(){
  if(!S.role)return renderLogin();
  const sub=S.role==='Admin'?'Admin · Central Ops':S.role==='ZFM'?'ZFM · '+S.me:'Area Manager · '+S.me;
+ const vaSel=(S.role==='Admin'||S.va)?viewAsSel():'';
  $('app').innerHTML=`<div class="top"><div class="logo" style="padding:4px 8px"><img src="${LOGO}" style="height:26px;display:block" alt="VMM"></div>
  <div><h1>Google NPS Review · Action Tracker</h1><div class="s">Central Operations · weekly behaviour, cash till and NPS &lt;40 remarks</div></div><div class="sp"></div>
  ${CUR?`<div class="chip">Week <b>${esc(CUR)}</b> · ${esc(W.range||'')}</div><div class="chip">Due <b>${esc(W.due||'—')}</b>${W.status==='published'?' · published':''}</div>`:'<div class="chip">No open week</div>'}
  <div class="user"><div class="av">${esc(S.name[0])}</div><div><b>${esc(S.name)}</b><div style="font-size:11.5px;color:#B5C8E6">${sub}</div></div></div>
- <span id="savest" class="chip" style="color:#B5C8E6">✓ Up to date</span><button class="chip" id="rf" style="cursor:pointer;color:#fff" title="Reload latest data">⟳</button><button class="chip" id="out" style="cursor:pointer;color:#fff">⏻ Sign out</button></div>
+ ${vaSel}<span id="savest" class="chip" style="color:#B5C8E6">✓ Up to date</span><button class="chip" id="rf" style="cursor:pointer;color:#fff" title="Reload latest data">⟳</button><button class="chip" id="out" style="cursor:pointer;color:#fff">⏻ Sign out</button></div>
  <div class="tabs">${tabs().map(t=>`<div class="${S.tab===t[0]?'on':''}" data-t="${t[0]}" style="cursor:pointer">${t[1]}${t[2]?`<span class="c">${t[2]}</span>`:''}</div>`).join('')}</div>
- <div class="wrap" id="body"></div>`;
- $('out').onclick=async()=>{try{await DB.flush()}catch(e){}DB.signOut()};$('rf').onclick=()=>loadAll();
+ ${S.va?`<div class="vabar">👁 Viewing as <b>${esc(S.name)}</b> (${esc(S.role)} · ${esc(S.me)}) · read only, exactly what they see <button class="btn sm" id="vaX">✕ Exit view</button></div>`:''}<div class="wrap" id="body"></div>`;
+ $('out').onclick=async()=>{try{await DB.flush()}catch(e){}if(S.va)exitViewAs(true);await DB.logEvent('logout');DB.signOut()};bindViewAs();$('rf').onclick=()=>loadAll();
  document.querySelectorAll('[data-t]').forEach(d=>d.onclick=()=>go(d.dataset.t));
- ({sum:tabSum,g:tabG,n:tabN,rep:tabRep,pub:tabPub,mail:tabMail})[S.tab]();
+ ({sum:tabSum,g:tabG,n:tabN,rep:tabRep,pub:tabPub,mail:tabMail,log:tabLog})[S.tab]();cardify();
  document.querySelectorAll('#body button').forEach(b=>{const t=b.textContent.trim();if(t.includes('Snap'))b.remove();else if(t==='⤓ Excel'&&!b.id&&!b.hasAttribute('data-xl'))b.onclick=exportScope});
 }
 function go(t){S.tab=t;S.st='all';render()}
@@ -804,7 +838,7 @@ function editCells(r){const e=E[r.id]||{},lk=locked(r),need=NEEDEMP(e.act),adm=S
  <td><select class="fi" data-k="act" ${lk?'disabled':''}>${opt(e.act)}</select></td>
  <td><input class="fi" data-k="en" ${lk||!need?'disabled':''} placeholder="${need?'Emp name':'n/a for No Action'}" value="${esc(e.en||'')}" style="margin-bottom:4px"><input class="fi" data-k="ec" ${lk||!need?'disabled':''} placeholder="${need?'Emp code (optional)':'n/a'}" value="${esc(e.ec||'')}"></td>
  <td><select class="fi ${adm&&lk?'adm':''}" data-k="fs" ${lk&&!adm?'disabled':''} title="${adm?'Admin can change after submit':''}">${opt(e.fs)}</select></td>
- <td class="c">${lk?'<span class="tg ok">Submitted</span>':ok(e)?'<span class="tg in">Filled</span>':e.rem||e.act?'<span class="tg am">Draft</span>':'<span class="tg gy">Pending</span>'}</td>`}
+ <td class="c">${lk&&!S.va?'<span class="tg ok">Submitted</span>':ok(e)?'<span class="tg in">Filled</span>':e.rem||e.act?'<span class="tg am">Draft</span>':'<span class="tg gy">Pending</span>'}</td>`}
 function bindEdit(){document.querySelectorAll('tr[data-id] .fi').forEach(f=>f.oninput=f.onchange=()=>{const id=f.closest('tr').dataset.id;E[id]=E[id]||{};E[id][f.dataset.k]=f.value;DB.saveRow(id,{[f.dataset.k]:f.value});
  if(f.dataset.k==='act'){if(!NEEDEMP(f.value)){E[id].en='';E[id].ec='';DB.saveRow(id,{en:'',ec:''})}if(!E[id].fs){E[id].fs=f.value;DB.saveRow(id,{fs:f.value})}const sx=document.querySelector('[data-scroll]'),sl=sx?sx.scrollLeft:0,stp=sx?sx.scrollTop:0;render();const sy=document.querySelector('[data-scroll]');if(sy){sy.scrollLeft=sl;sy.scrollTop=stp}return}
  if(f.dataset.k==='fs'&&S.role==='Admin'&&f.classList.contains('adm'))toast('Final status changed by admin · saved with your name');
@@ -814,7 +848,7 @@ const EDC=`<col style="width:420px"><col style="width:170px"><col style="width:1
 
 /* ---------------- submit (bar on every tab + mail preview) ---------------- */
 function subState(){const cg=counts(gScope()),cn=counts(nScope());const me=SUB[S.me];return{cg,cn,me,can:!me&&W.status!=='published'&&(cg.t+cn.t)>0&&cg.p===0&&cn.p===0}}
-function subBar(){if(S.role==='Admin'||!W.id)return '';const x=subState();
+function subBar(){if(S.role==='Admin'||S.va||!W.id)return '';const x=subState();
  return `<div class="sbar ${x.me?'done':''}" id="subbar" data-k="${[x.cg.f,x.cg.t,x.cn.f,x.cn.t,x.me,x.can].join('|')}"><b style="color:var(--blue-d)">Final submission</b>
  <span class="ck"><span class="d ${x.cg.p?'':'y'}">${x.cg.p?'!':'✓'}</span>Google ${x.cg.f} / ${x.cg.t}</span>
  <span class="ck"><span class="d ${x.cn.p?'':'y'}">${x.cn.p?'!':'✓'}</span>NPS ${x.cn.f} / ${x.cn.t}</span>
@@ -883,7 +917,7 @@ function tabSum(){
  let key,lab;if(S.role==='Admin'){key='z';lab='ZFM'}else if(S.role==='ZFM'){key='am';lab='Area Manager'}else{key='sc';lab='Store'}
  const keys=[...new Set([...g,...n].map(r=>r[key]))].sort();
  const st=list=>{const am=[...new Set(list.map(r=>r.amc))];const s=am.filter(a=>SUB[a]).length;return S.role==='Admin'?`<span class="tg ${s===am.length?'ok':s?'am':'gy'}">${s} / ${am.length} AMs</span>`:''};
- const row=(nm,gl,nl,cls='')=>{const a=counts(gl),b=counts(nl),all=[...gl,...nl],sub=all.length&&all.every(locked);
+ const row=(nm,gl,nl,cls='')=>{const a=counts(gl),b=counts(nl),all=[...gl,...nl],sub=all.length&&all.every(r=>!!(SUB[r.amc]||SUB[r.zc]));
   return `<tr class="${cls}"><td>${nm}</td><td class="r bl">${a.t}</td><td class="r">${a.f}</td><td class="r" style="color:${a.p?'var(--red)':''}">${a.p}</td>
   <td class="r bl">${b.t}</td><td class="r">${b.f}</td><td class="r" style="color:${b.p?'var(--red)':''}">${b.p}</td>
   <td class="r bl">${a.na+b.na}</td><td class="r">${a.pip+b.pip}</td><td class="r">${a.sep+b.sep}</td>
@@ -975,7 +1009,7 @@ function renderLogin(){
  const sig=`<div class="sig">Designed and developed by <b style="color:var(--blue-d)">Shubhendu</b> · ${APP_VER}</div>`;
  const back=`<a class="lk" data-ls="login">‹ Back to sign in</a>`;
  let card='';
- if(S.ls==='login')card=`<form class="rr-card" id="lf" autocomplete="on">${top('Google NPS Review','Sign in with your employee code or company mail ID')}
+ if(S.ls==='login')card=`<form class="rr-card" id="lf" autocomplete="on">${top('Google NPS Review','Sign in with your employee code or company mail ID')}${S.timedOut?`<div style="background:#FFF4E0;border:1px solid #F0C36D;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:10px">You were signed out after ${SESSION_MIN} minutes of no activity. Your filled remarks were saved.</div>`:''}
   <label for="le">Employee code or company mail ID</label><input id="le" autocomplete="username" placeholder="6025872 or name@vishalretail.co.in" value="${esc(S.lid||'')}">
   <label for="lp">6-digit PIN</label><input id="lp" class="pin" type="password" autocomplete="current-password" maxlength="6" inputmode="numeric" placeholder="••••••">
   <div class="err" id="lerr"></div><button class="lbtn" type="submit" id="lbtn">Sign in</button>
@@ -998,7 +1032,7 @@ function renderLogin(){
  const busy=(b,on,t)=>{if(!b)return;b.disabled=on;if(t)b.textContent=t};
  document.querySelectorAll('[data-ls]').forEach(a=>a.onclick=()=>{S.ls=a.dataset.ls;if(a.dataset.ls==='first'){S.fg=!!a.dataset.fg;S.fmail=''}const le=$('le');if(le)S.lid=le.value;render()});
  if($('so'))$('so').onclick=()=>DB.signOut();
- if($('lf'))$('lf').onsubmit=async e=>{e.preventDefault();const id=$('le').value,p=$('lp').value,er=$('lerr');er.textContent='';
+ if($('lf'))$('lf').onsubmit=async e=>{e.preventDefault();S.timedOut=0;const id=$('le').value,p=$('lp').value,er=$('lerr');er.textContent='';
   if(!id.trim()||!p)return er.textContent='Enter your employee code or mail ID and PIN.';
   if(!/^\d{6}$/.test(p))return er.textContent='PIN is 6 digits.';
   busy($('lbtn'),true,'Signing in…');
@@ -1029,7 +1063,7 @@ async function onSignedIn(user){
  const pr=await DB.profile(user.email).catch(e=>{console.error(e);return null});
  if(!pr||!pr.role){S.role=null;S.ls='denied';return renderLogin()}
  Object.assign(S,{role:pr.role,me:pr.code,name:pr.name,mail:DB.lower(user.email),tab:'sum',z:'',a:'',cls:'BC',st:'all'});
- DB.touchLogin(user.email);loadAll()}
+ DB.touchLogin(user.email);try{if(!sessionStorage.getItem('gnrLog')){sessionStorage.setItem('gnrLog','1');DB.logEvent('login')}}catch(e){}startIdle();loadAll()}
 /* =====================================================================================
    Excel export (Calibri 11) · shared by AM / ZFM / Admin
    ===================================================================================== */
@@ -1219,7 +1253,7 @@ const SCHED_DEF=[{id:'batchopen',name:'Batch open',type:'batchopen',dow:1,hhmm:'
  {id:'rem1',name:'Reminder 1',type:'reminder',dow:2,hhmm:'16:00',on:true,who:'Pending AMs · CC ZFM'},
  {id:'rem2',name:'Reminder 2 · last day',type:'reminder',dow:3,hhmm:'14:00',on:true,who:'Pending AMs · CC ZFM + Central Ops'},
  {id:'escal',name:'Escalation',type:'escalation',dow:3,hhmm:'18:30',on:false,who:'Pending AM list to ZFMs and COO'},
- {id:'summary',name:'DB summary mail',type:'summary',dow:3,hhmm:'19:00',on:false,who:'vishal-zfm · CC Aishveriya, Sashi · Excel attached'}];
+ {id:'summary',name:'DB summary mail',type:'summary',dow:3,hhmm:'19:00',on:false,who:'vishal-zfm · CC Aishveriya, Sashi · no attachment'}];
 async function ensureSched(){const have=new Set(SCHED.map(x=>x.id));const add=SCHED_DEF.filter(x=>!have.has(x.id));
  if(add.length){await DB.writeMany(add.map(x=>['sched/'+x.id,x]));add.forEach(x=>SCHED.push(Object.assign({},x)))}}
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1285,6 +1319,66 @@ function tabMail(){
  if($('edStd'))$('edStd').onclick=async()=>{await ensureSched();await DB.setDoc('sched/'+S.editSid,{subject:'',body:''},true);const x=SCHED.find(s=>s.id===S.editSid);if(x){x.subject='';x.body=''}toast('Standard mail restored');edDone()};
  if($('edSave'))$('edSave').onclick=async()=>{await ensureSched();const v={subject:ms.value,body:mb.value};await DB.setDoc('sched/'+S.editSid,v,true);const x=SCHED.find(s=>s.id===S.editSid);if(x)Object.assign(x,v);toast('Scheduled mail text saved');edDone()}}
 
+
+/* =====================================================================================
+   View as user (admin) · read-only, loads exactly what that AM / ZFM sees
+   ===================================================================================== */
+function viewAsSel(){const L=(S.va?S.vaUsers:USERS).filter(u=>u.role==='AM'||u.role==='ZFM').slice().sort((a,b)=>(a.role+a.name).localeCompare(b.role+b.name));
+ return `<select class="chip vasel" id="vaS" title="See the portal exactly as this AM or ZFM sees it"><option value="">👁 View as user…</option>${['ZFM','AM'].map(r=>`<optgroup label="${r}s">${L.filter(u=>u.role===r).map(u=>`<option value="${esc(u.mail)}" ${S.va&&S.vaMail===u.mail?'selected':''}>${esc(u.name)} · ${esc(u.code)}${r==='AM'&&u.z?' · '+esc(u.z):''}</option>`).join('')}</optgroup>`).join('')}</select>`}
+function bindViewAs(){const s=$('vaS');if(s)s.onchange=()=>{const u=(S.va?S.vaUsers:USERS).find(x=>x.mail===s.value);if(u)enterViewAs(u);else if(S.va)exitViewAs()};
+ const x=$('vaX');if(x)x.onclick=()=>exitViewAs()}
+async function enterViewAs(u){try{await DB.flush()}catch(e){}
+ if(!S.va){S.vaReal={role:S.role,me:S.me,name:S.name,tab:S.tab};DB.logEvent('viewas:'+u.code)}S.vaUsers=S.vaUsers||USERS;
+ Object.assign(S,{va:true,vaMail:u.mail,role:u.role,me:u.code,name:u.name,tab:'sum',z:'',a:'',st:'all'});
+ toast('Viewing as '+u.name+' · read only');loadAll()}
+function exitViewAs(silent){if(!S.va)return;const r=S.vaReal;Object.assign(S,{va:null,vaMail:null,role:r.role,me:r.me,name:r.name,tab:r.tab||'sum',z:'',a:''});S.vaReal=null;if(!silent)loadAll()}
+
+/* =====================================================================================
+   Session time-out: sign out after SESSION_MIN idle minutes (warning 1 min before)
+   ===================================================================================== */
+let IDLE_T=null,IDLE_W=null;
+function idleReset(){clearTimeout(IDLE_T);clearTimeout(IDLE_W);if(!S.role)return;
+ IDLE_W=setTimeout(()=>toast('No activity · you will be signed out in 1 minute. Move the mouse or tap to stay signed in.',55000),(SESSION_MIN-1)*60e3);
+ IDLE_T=setTimeout(async()=>{try{await DB.flush()}catch(e){}if(S.va)exitViewAs(true);await DB.logEvent('timeout');S.timedOut=1;DB.signOut()},SESSION_MIN*60e3)}
+let IDLE_ON=false,IDLE_LAST=0;
+function startIdle(){if(!IDLE_ON){IDLE_ON=true;['mousemove','keydown','touchstart','scroll','click'].forEach(e=>window.addEventListener(e,()=>{const n=Date.now();if(n-IDLE_LAST>15e3){IDLE_LAST=n;idleReset()}},{passive:true}))}IDLE_LAST=Date.now();idleReset()}
+function stopIdle(){clearTimeout(IDLE_T);clearTimeout(IDLE_W)}
+
+/* =====================================================================================
+   Access log (admin)
+   ===================================================================================== */
+function tabLog(){const L=LOGINS.map(x=>({...x,t:x.at&&x.at.toDate?x.at.toDate():null}));
+ const day=new Date();day.setHours(0,0,0,0);const wk=Date.now()-7*864e5;
+ const uniq=f=>new Set(L.filter(f).map(x=>x.mail)).size;
+ const evN=e=>e==='login'?'<span class="tg ok">Sign in</span>':e==='logout'?'<span class="tg gy">Sign out</span>':e==='timeout'?'<span class="tg am">Timed out</span>':String(e).startsWith('viewas')?`<span class="tg in">View as ${esc(e.split(':')[1]||'')}</span>`:esc(e);
+ S.lr=S.lr||'all';S.le=S.le||'all';const q=(S.lq||'').toLowerCase();
+ const F=L.filter(x=>(S.lr==='all'||x.role===S.lr)&&(S.le==='all'||x.ev===S.le)&&(!q||(x.name+' '+x.mail+' '+x.code).toLowerCase().includes(q)));
+ const users=USERS.filter(u=>u.role!=='Admin');const never=users.filter(u=>!u.lastLogin);
+ const fmt=t=>t?t.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+ $('body').innerHTML=`<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+ <div class="kpi" style="--k:var(--ok)"><div class="l">Signed in today</div><div class="v num">${uniq(x=>x.ev==='login'&&x.t&&x.t>=day)}</div><div class="d">unique users</div></div>
+ <div class="kpi"><div class="l">Last 7 days</div><div class="v num">${uniq(x=>x.ev==='login'&&x.t&&x.t>wk)}</div><div class="d">unique users of ${users.length}</div></div>
+ <div class="kpi" style="--k:var(--red)"><div class="l">Never signed in</div><div class="v num" style="color:var(--red)">${never.length}</div><div class="d">AMs and ZFMs</div></div>
+ <div class="kpi" style="--k:var(--amb)"><div class="l">Session time-out</div><div class="v num">${SESSION_MIN} min</div><div class="d">idle sign-out · ${L.filter(x=>x.ev==='timeout'&&x.t&&x.t>wk).length} in 7 days</div></div></div>
+ <div class="card"><div class="ch"><h2>Access log</h2><span class="m">latest ${L.length} events · sign in, sign out, time-out and admin view-as</span></div>
+ <div class="fbar" style="padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">${rad('Role','lr',[['all','All'],['AM','AM'],['ZFM','ZFM'],['Admin','Admin']])}${rad('Event','le',[['all','All'],['login','Sign in'],['logout','Sign out'],['timeout','Timed out']])}
+ <input class="fi" id="lq" placeholder="Search name, code or mail" value="${esc(S.lq||'')}" style="width:240px"><div class="sp"></div><button class="btn" id="lx">⤓ Excel</button></div>
+ <div data-scroll style="max-height:60vh;overflow:auto"><table class="lg2"><thead style="position:sticky;top:0"><tr><th>Time</th><th>Name</th><th>Role</th><th>Emp code</th><th>Mail ID</th><th>Event</th><th>Device</th><th>Browser</th></tr></thead><tbody>
+ ${F.map(x=>`<tr><td>${fmt(x.t)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.role)}</td><td>${esc(x.code)}</td><td>${esc(x.mail)}</td><td>${evN(x.ev)}</td><td>${esc(x.dev||'')}</td><td>${esc(x.br||'')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No events yet</td></tr>'}</tbody></table></div></div>
+ <div class="card"><div class="ch"><h2>Never signed in</h2><span class="m">${never.length} of ${users.length} AMs and ZFMs · use Send PIN link in Upload &amp; Publish</span></div>
+ <div data-scroll style="max-height:40vh;overflow:auto"><table><thead><tr><th>Name</th><th>Role</th><th>Emp code</th><th>Mail ID</th><th>ZFM</th></tr></thead><tbody>
+ ${never.sort((a,b)=>(a.z||'').localeCompare(b.z||'')||a.name.localeCompare(b.name)).map(u=>`<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.role)}</td><td>${esc(u.code)}</td><td>${esc(u.mail)}</td><td>${esc(u.z||'')}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Everyone has signed in</td></tr>'}</tbody></table></div></div>`;
+ bindF();const lq=$('lq');lq.onchange=()=>{S.lq=lq.value;render()};
+ $('lx').onclick=()=>{const ws=XLSX.utils.aoa_to_sheet([['Time','Name','Role','Emp code','Mail ID','Event','Device','Browser'],...F.map(x=>[fmt(x.t),x.name,x.role,x.code,x.mail,x.ev,x.dev||'',x.br||''])]);
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Access log');XLSX.writeFile(wb,'Google_NPS_Review_Access_log.xlsx')}}
+
+/* =====================================================================================
+   Mobile: tables with editable rows turn into cards under 760px
+   ===================================================================================== */
+function cardify(){document.querySelectorAll('#body table').forEach(t=>{const hr=t.querySelector('thead tr:last-child');if(!hr)return;
+ const hs=[...hr.children].map(th=>th.textContent.trim());
+ t.querySelectorAll('tbody tr').forEach(tr=>{let i=0;[...tr.children].forEach(td=>{const span=+td.getAttribute('colspan')||1;if(!td.hasAttribute('data-l'))td.setAttribute('data-l',span>1?'':(hs[i]||''));i+=span})})})}
+
 /* ---------------- boot ---------------- */
 (async()=>{
  if(typeof firebase==='undefined'){$('app').innerHTML='<div class="loading" style="color:var(--red)">Could not load Firebase. Check your internet connection and reload.</div>';return}
@@ -1293,7 +1387,7 @@ function tabMail(){
  let first=true;
  DB.onAuth(async u=>{
   if(u){if(S.ls==='setpin')return;await onSignedIn(u)}
-  else{S.role=null;if(S.ls==='denied')S.ls='login';if(!hadLink||!first)renderLogin();else if(S.ls!=='setpin'&&S.ls!=='badlink')renderLogin()}
+  else{S.role=null;S.va=null;stopIdle();try{sessionStorage.removeItem('gnrLog')}catch(e){}if(S.ls==='denied')S.ls='login';if(!hadLink||!first)renderLogin();else if(S.ls!=='setpin'&&S.ls!=='badlink')renderLogin()}
   first=false});
 })();
 </script>
